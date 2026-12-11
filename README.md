@@ -93,6 +93,16 @@ node bin/cli.mjs render examples/promo.storyboard.json --res 4k --fps 60 --out o
 
 ---
 
+### A Note from the Author
+
+Hi there! **CodeReel is the very first product I've built with AI.**
+
+I created it hoping to make turning ideas, codebases, and technical lessons into polished videos much simpler for everyone. Since this is my first project, there are inevitably rough edges, missing features, or places that could be much better.
+
+If you run into any bugs, have ideas for new templates/animations, or spot anything that feels clunky, please feel free to open an Issue or leave feedback. I truly appreciate every suggestion and will do my best to keep improving it. Thank you so much for checking out CodeReel!
+
+---
+
 ### License
 
 [MIT](LICENSE)
