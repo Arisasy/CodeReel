@@ -43,21 +43,25 @@ Write `./.codereel/storyboard.json` conforming to `schema/storyboard.schema.json
   - `"bgm/lofi-coding.mp3"` — 84 BPM mellow electric piano (**Tutorial** & code walkthroughs)
   - `"bgm/minimal-piano.mp3"` — Apple-Keynote airy piano (minimalist / light-mode apps)
   - Recommended `"volume": 0.14` (with voiceover) or `0.28` (music-only).
-- **Micro-interaction SFX**: Keep `"sfx": true` (`whoosh` on transitions, `click` on cursor clicks, `pop` on terminal completion).
+- **Micro-interaction SFX**: Keep `"sfx": true` (`whoosh` on transitions, `click` on cursor clicks, `pop` on terminal completion; when `"beatSync": true` / `"bpm": 120` is enabled for music-driven promos, cuts automatically snap to the beat grid with `rise` sweeps and `impact` drops).
 - **Neural Voiceover**:
   - `"voice": { "provider": "edge-tts", "voiceId": "zh-CN-YunxiNeural", "rate": "+20%" }` (or `zh-CN-XiaoxiaoNeural` / English neural voices).
   - **Strict rule**: Never fall back to robotic local OS voices. `cli.mjs` retries `edge-tts` up to 3 times with backoff and aborts cleanly if unavailable.
 - **UI Showcase Scenes**: Use `effect: "spotlight-zoom"` with `focusPoint: { x, y, scale: 1.38, click: true }` and `highlights: ["Tag 1", "Tag 2"]`, or `video: "./assets/clip.mp4"` for recorded interactions.
 
-## 4. Two-Step Local Render Workflow
+## 4. Three-Step Local Render & QA Workflow
 
 Never modify the user's `package.json`. Run locally with GPU acceleration and 10x concurrency:
 
-- **Step A — Fast Draft (~20–30s, half-res & half-fps with full audio/motion)**:
+- **Step A — Instant Keyframe Peek (~8s, exports 1 peak PNG per scene to catch text clipping or layout issues early)**:
+  ```bash
+  node "<SKILL_DIR>/bin/cli.mjs" peek ./.codereel/storyboard.json --out ./.codereel/peek
+  ```
+- **Step B — Fast Draft (~20–30s, half-res & half-fps with full audio/motion)**:
   ```bash
   node "<SKILL_DIR>/bin/cli.mjs" render ./.codereel/storyboard.json --draft --out ./.codereel/draft.mp4
   ```
-- **Step B — Final Production Render (let user choose `1440p` 2K or `4k`)**:
+- **Step C — Final Production Render (let user choose `1440p` 2K or `4k`)**:
   ```bash
   node "<SKILL_DIR>/bin/cli.mjs" render ./.codereel/storyboard.json --res 1440p --fps 60 --out ./.codereel/trailer-2k.mp4
   # Or 4K:

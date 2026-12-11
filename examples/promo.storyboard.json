@@ -1,9 +1,17 @@
 {
   "mode": "promo",
   "aspectRatio": "16:9",
+  "resolution": "1440p",
   "theme": "saas-dark",
-  "fps": 30,
-  "brandName": "code-to-video",
+  "fps": 60,
+  "bpm": 120,
+  "beatSync": true,
+  "sfx": true,
+  "bgm": {
+    "file": "bgm/cyber-pulse.mp3",
+    "volume": 0.25
+  },
+  "brandName": "CodeReel",
   "watermark": true,
   "scenes": [
     {

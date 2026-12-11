@@ -53,6 +53,8 @@ export interface StoryboardProps {
   brandName?: string;
   watermark?: boolean;
   sfx?: boolean;
+  bpm?: number;
+  beatSync?: boolean;
   bgm?: {
     file?: string;
     volume?: number;

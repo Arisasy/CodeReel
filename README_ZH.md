@@ -44,7 +44,8 @@ https://github.com/user-attachments/assets/0670195d-5639-4f52-afd7-980d70558427
 - **软件宣传强制真实 UI**：面对代码仓库，Agent 会先学会安装与运行软件，自动采集 **2x 视网膜真实界面截图或录屏**（支持 `ego-browser` 与 Playwright），叠加镜头推近特写、鼠标点击波纹与玻璃高光扫过动效。
 - **教学科普 0 积分无限配图**：面对知识点讲解或课程视频，自动调用 Google Flow 的 **Nano Banana 3**（0 积分）按时长批量生成风格统一的概念插画，与代码逐行聚光灯、Mermaid 流程图穿插呈现。
 - **4K 60fps 电影级动效引擎**：内置 OLED 动态流光背景、景深模糊转场、动能文字扫光、终端打字进度条与清晰静态整句字幕；默认开启 GPU 加速与 10 并发。
-- **完整免费音频管线**：免费神经语音播音（`edge-tts >= 7.3.0`，3 次退避重试、严禁机械音兜底），内置 **5 首免版权风格 BGM** 与帧级微交互音效（`whoosh` / `click` / `pop`）。
+- **完整免费音频管线**：免费神经语音播音（`edge-tts >= 7.3.0`，3 次退避重试、严禁机械音兜底），内置 **5 首免版权风格 BGM**、可选 **120 BPM 拍点卡点转场** 与 5 种帧级音效（`whoosh` / `click` / `pop` / `rise` / `impact`）。
+- **秒级关键帧预检（`peek`）**：渲染 4K 终版前可数秒内一键导出每一幕峰值时刻的静态截图，提前排查文字溢出或排版问题。
 - **双模式 + 横竖屏一键切换**：同时支持快节奏 **宣传片（`promo`）** 与 **教学讲解（`tutorial`）**，一套剧本无缝导出 `16:9`（B站/YouTube/GitHub/X）与 `9:16`（小红书/抖音/Shorts）。
 
 ---
@@ -84,6 +85,9 @@ Agent 会先向你确认目标时长、分辨率（2K / 4K）和画幅，先出 
 
 #### 2. 命令行直接调用
 ```bash
+# 秒级关键帧抽检（渲染 4K 前先导出每幕峰值截图检查排版）
+node bin/cli.mjs peek examples/promo.storyboard.json --local --out out/peek
+
 # 打开 Remotion Studio 实时预览
 node bin/cli.mjs preview examples/promo.storyboard.json --local
 
@@ -119,6 +123,8 @@ node bin/cli.mjs render examples/promo.storyboard.json --res 4k --fps 60 --out o
 
 ---
 
-### 开源协议
+### 开源协议与商用说明
 
-[MIT](LICENSE)
+- **CodeReel 本体**（Skill、CLI、动画模板、内置 BGM 与 SFX 音效）：采用 [MIT 协议](LICENSE)，个人与商业项目均可免费使用与修改。
+- **内嵌 Remotion 渲染引擎**：根据 Remotion 官方协议，对个人、非营利组织及 **3 人及以下的小微营利团队完全免费**；4 人及以上的营利性企业商用需遵循 [Remotion Company License](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)。
+- *（后续规划）* 未来版本计划支持可选的 Apache-2.0 渲染后端，方便各类企业无限制商用。

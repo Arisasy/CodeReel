@@ -44,7 +44,8 @@ https://github.com/user-attachments/assets/528ff31b-f31c-4f66-bd0f-6c751226270c
 - **Real UI First for Software**: When showcasing a repo or app, CodeReel learns how to run the software and captures **real 2x screenshots or live UI recordings** (`ego-browser` / Playwright) with spotlight camera zoom, animated cursor clicks, and glass glare sweeps.
 - **0-Credit Concept Art for Tutorials**: For educational explainers and lectures, CodeReel automatically calls Google Flow's **Nano Banana 3** (0 credits) to generate cohesive visual metaphors interleaved with code line spotlights and Mermaid diagrams.
 - **4K 60fps Cinema Motion**: OLED ambient mesh backdrop, blur-zoom scene transitions, kinetic typography, terminal progress bars, and crisp static whole-sentence subtitles.
-- **Full Audio Pipeline**: Free neural TTS voiceover (`edge-tts >= 7.3.0`) with 3x backoff retry and exact audio-synced pacing, **5 built-in royalty-free BGM tracks**, and frame-accurate micro-SFX (`whoosh`, `click`, `pop`).
+- **Full Audio Pipeline**: Free neural TTS voiceover (`edge-tts >= 7.3.0`) with 3x backoff retry and exact audio-synced pacing, **5 built-in royalty-free BGM tracks**, optional **120 BPM beat-locked cuts**, and frame-accurate SFX (`whoosh`, `click`, `pop`, `rise`, `impact`).
+- **Instant Keyframe QA (`peek`)**: Export peak-frame PNG stills of every scene in seconds before committing to a 4K 60fps render.
 - **Dual Mode & Dual Aspect**: Fast-paced **Promo Trailers** (`promo`) and structured **Tutorials** (`tutorial`) in both `16:9` (YouTube / Bilibili / GitHub / X) and `9:16` (Shorts / Reels / Xiaohongshu / Douyin).
 
 ---
@@ -84,6 +85,9 @@ CodeReel will first confirm your target duration, mode, and resolution (`1440p` 
 
 #### 2. Run CLI Directly
 ```bash
+# Instant keyframe check (exports peak PNG per scene before rendering 4K)
+node bin/cli.mjs peek examples/promo.storyboard.json --local --out out/peek
+
 # Interactive Remotion Studio preview
 node bin/cli.mjs preview examples/promo.storyboard.json --local
 
@@ -119,6 +123,8 @@ If you run into any bugs, have ideas for new templates/animations, or spot anyth
 
 ---
 
-### License
+### License & Commercial Use
 
-[MIT](LICENSE)
+- **CodeReel** (this skill, CLI, templates, built-in BGM & SFX): [MIT License](LICENSE) — free for personal and commercial use.
+- **Embedded Remotion Engine**: Free for individuals, non-profits, and for-profit companies with up to 3 employees. For-profit companies with 4+ employees require a [Remotion Company License](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+- *(Roadmap)* An optional Apache-2.0 rendering backend is planned for teams requiring zero third-party license restrictions at any company size.

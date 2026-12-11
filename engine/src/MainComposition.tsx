@@ -28,6 +28,7 @@ export const MainComposition: React.FC<StoryboardProps> = (props) => {
   let cursorFrame = 0;
 
   const sfxEnabled = props.sfx !== false;
+  const beatSyncEnabled = Boolean(props.beatSync || props.bpm);
 
   const renderScene = (scene: SceneItem) => {
     switch (scene.type) {
@@ -96,7 +97,12 @@ export const MainComposition: React.FC<StoryboardProps> = (props) => {
                 <StepIndicator steps={stepTitles} currentIndex={idx} theme={theme} />
               )}
 
-              <SceneTransition isFirst={idx === 0} isLast={idx === scenes.length - 1} sfx={sfxEnabled}>
+              <SceneTransition
+                isFirst={idx === 0}
+                isLast={idx === scenes.length - 1}
+                sfx={sfxEnabled}
+                beatSync={beatSyncEnabled}
+              >
                 {renderScene(scene)}
               </SceneTransition>
 

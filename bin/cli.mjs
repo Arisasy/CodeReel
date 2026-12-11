@@ -119,7 +119,15 @@ function estimateNarrationSec(text = '', mode = 'promo') {
   return Math.max(2.5, Math.ceil((cjkCount / cjkRate + wordCount / wordRate + 0.35) * 10) / 10);
 }
 
-function prepareStoryboard(storyboardPath, engineDir, flags) {
+function snapToBeat(durationSec, bpm) {
+  const secPerBeat = 60 / bpm;
+  const minBeats = 4; // >= 2.0s at 120 BPM
+  const beats = Math.max(minBeats, Math.ceil(durationSec / secPerBeat));
+  return Math.round(beats * secPerBeat * 1000) / 1000;
+}
+
+function prepareStoryboard(storyboardPath, engineDir, flags, options = {}) {
+  const { skipTts = false } = options;
   const absStoryboard = path.resolve(storyboardPath);
   const baseDir = path.dirname(absStoryboard);
   const raw = JSON.parse(fs.readFileSync(absStoryboard, 'utf8'));
@@ -135,11 +143,12 @@ function prepareStoryboard(storyboardPath, engineDir, flags) {
     raw.bgm.file = stageFile(raw.bgm.file, baseDir, stagedDir);
   }
 
-  const useEdgeTts = raw.voice?.provider === 'edge-tts';
+  const useEdgeTts = !skipTts && raw.voice?.provider === 'edge-tts';
   if (useEdgeTts && !hasCommand('edge-tts')) {
     throw new Error('[CodeReel] edge-tts CLI is not installed. Install/upgrade edge-tts (>=7.3.0) or set voice.provider to "none".');
   }
   const padSec = raw.mode === 'promo' ? 0.25 : 0.55;
+  const beatBpm = raw.bpm || (raw.beatSync ? 120 : 0);
 
   raw.scenes = raw.scenes.map((scene, idx) => {
     const next = { ...scene };
@@ -184,8 +193,17 @@ function prepareStoryboard(storyboardPath, engineDir, flags) {
     if (!next.durationSec) {
       next.durationSec = next.narration ? estimateNarrationSec(next.narration, raw.mode) : 3.5;
     }
+    if (beatBpm > 0) {
+      next.durationSec = snapToBeat(next.durationSec, beatBpm);
+    }
     return next;
   });
+
+  if (beatBpm > 0) {
+    raw.bpm = beatBpm;
+    raw.beatSync = true;
+    console.log(`[CodeReel] Beat-locked timing enabled (${beatBpm} BPM, ${(60 / beatBpm).toFixed(2)}s/beat).`);
+  }
 
   const propsPath = path.join(stagedDir, 'props.json');
   fs.writeFileSync(propsPath, JSON.stringify(raw, null, 2), 'utf8');
@@ -199,15 +217,18 @@ function quoteWinArgs(args) {
 
 function main() {
   const { command, storyboardArg, flags } = parseArgs(process.argv.slice(2));
-  if (!command || !storyboardArg || !['preview', 'render'].includes(command)) {
+  if (!command || !storyboardArg || !['preview', 'peek', 'render'].includes(command)) {
     console.log('Usage:');
     console.log('  node bin/cli.mjs preview <storyboard.json> [--local]');
-    console.log('  node bin/cli.mjs render  <storyboard.json> [--out video.mp4] [--res 1080p|1440p|4k] [--fps 30|60] [--draft] [--gif] [--no-gpu] [--no-watermark] [--local]');
+    console.log('  node bin/cli.mjs peek    <storyboard.json> [--out out/peek] [--local]');
+    console.log('  node bin/cli.mjs render  <storyboard.json> [--out video.mp4] [--res 1080p|1440p|4k] [--fps 30|60] [--concurrency 10] [--draft] [--gif] [--no-gpu] [--no-watermark] [--local]');
     process.exit(1);
   }
 
   const engineDir = syncEngineDir(flags.local);
-  const { raw, propsPath } = prepareStoryboard(storyboardArg, engineDir, flags);
+  const { raw, propsPath } = prepareStoryboard(storyboardArg, engineDir, flags, {
+    skipTts: command === 'peek',
+  });
   const browserExec = findBrowserExecutable();
   const remotionBin = path.join(engineDir, 'node_modules', '.bin', process.platform === 'win32' ? 'remotion.cmd' : 'remotion');
   const compositionId = raw.aspectRatio === '9:16' ? 'CodeReelVertical' : 'CodeReel';
@@ -216,6 +237,43 @@ function main() {
     const args = ['studio', 'src/index.ts', '--props', propsPath];
     if (browserExec) args.push('--browser-executable', browserExec);
     spawnSync(remotionBin, quoteWinArgs(args), { cwd: engineDir, stdio: 'inherit', shell: process.platform === 'win32' });
+    return;
+  }
+
+  if (command === 'peek') {
+    const outDir = path.resolve(flags.out || 'out/peek');
+    fs.mkdirSync(outDir, { recursive: true });
+    const fps = raw.fps || 60;
+    let cursorFrame = 0;
+    console.log(`[CodeReel] Capturing peak keyframe stills for ${raw.scenes.length} scenes -> ${outDir}`);
+    for (let idx = 0; idx < raw.scenes.length; idx++) {
+      const scene = raw.scenes[idx];
+      const durFrames = Math.max(15, Math.round((scene.durationSec || 5) * fps));
+      const peakFrame = cursorFrame + Math.round(durFrames * 0.55);
+      cursorFrame += durFrames;
+      const num = String(idx + 1).padStart(2, '0');
+      const stillOut = path.join(outDir, `scene-${num}-${scene.type}.png`);
+      const stillArgs = [
+        'still',
+        'src/index.ts',
+        compositionId,
+        stillOut,
+        '--frame',
+        String(peakFrame),
+        '--scale',
+        '0.5',
+        '--props',
+        propsPath,
+      ];
+      if (browserExec) stillArgs.push('--browser-executable', browserExec);
+      const res = spawnSync(remotionBin, quoteWinArgs(stillArgs), {
+        cwd: engineDir,
+        stdio: 'inherit',
+        shell: process.platform === 'win32',
+      });
+      if (res.status !== 0) process.exit(res.status || 1);
+    }
+    console.log(`[CodeReel] Peek complete! Inspect PNGs in ${outDir} before rendering 4K.`);
     return;
   }
 

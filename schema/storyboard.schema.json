@@ -20,7 +20,24 @@
     },
     "fps": {
       "type": "integer",
-      "default": 30
+      "default": 60
+    },
+    "resolution": {
+      "type": "string",
+      "enum": ["1080p", "1440p", "4k"],
+      "default": "1440p"
+    },
+    "bpm": {
+      "type": "number",
+      "description": "Optional BPM grid (e.g. 120) to lock scene cuts to musical beats"
+    },
+    "beatSync": {
+      "type": "boolean",
+      "default": false
+    },
+    "sfx": {
+      "type": "boolean",
+      "default": true
     },
     "brandName": {
       "type": "string"
