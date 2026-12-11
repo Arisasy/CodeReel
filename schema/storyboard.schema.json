@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CodeToVideoStoryboard",
+  "type": "object",
+  "required": ["mode", "scenes"],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["promo", "tutorial"]
+    },
+    "aspectRatio": {
+      "type": "string",
+      "enum": ["16:9", "9:16"],
+      "default": "16:9"
+    },
+    "theme": {
+      "type": "string",
+      "enum": ["saas-dark", "cyber-neon", "editorial-light"],
+      "default": "saas-dark"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30
+    },
+    "brandName": {
+      "type": "string"
+    },
+    "watermark": {
+      "type": "boolean",
+      "default": true
+    },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string", "enum": ["none", "edge-tts"], "default": "none" },
+        "voiceId": { "type": "string", "default": "zh-CN-YunxiNeural" },
+        "rate": { "type": "string", "default": "+10%" }
+      }
+    },
+    "bgm": {
+      "type": "object",
+      "properties": {
+        "file": { "type": "string" },
+        "volume": { "type": "number", "default": 0.15 }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["hook", "terminal", "code-walkthrough", "image-showcase", "mermaid", "cta"]
+          },
+          "durationSec": { "type": "number", "minimum": 1 },
+          "stepTitle": { "type": "string" },
+          "narration": { "type": "string" },
+          "audioFile": { "type": "string" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "badge": { "type": "string" },
+          "command": { "type": "string" },
+          "output": { "type": "string" },
+          "lang": { "type": "string" },
+          "code": { "type": "string" },
+          "focusSteps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["lines", "atProgress"],
+              "properties": {
+                "lines": { "type": "array", "items": { "type": "integer" } },
+                "atProgress": { "type": "number", "minimum": 0, "maximum": 1 },
+                "note": { "type": "string" }
+              }
+            }
+          },
+          "image": { "type": "string" },
+          "caption": { "type": "string" },
+          "effect": { "type": "string", "enum": ["3d-tilt", "ken-burns", "flat"], "default": "3d-tilt" },
+          "diagram": { "type": "string" },
+          "repo": { "type": "string" }
+        }
+      }
+    }
+  }
+}

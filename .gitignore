@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+engine/node_modules/
+
+# Runtime staging & build outputs
+engine/public/.staged/
+out/
+dist/
+.codereel/
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

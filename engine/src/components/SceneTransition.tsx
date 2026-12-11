@@ -1,0 +1,48 @@
+import React from 'react';
+import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+
+interface Props {
+  children: React.ReactNode;
+  isFirst?: boolean;
+  isLast?: boolean;
+  sfx?: boolean;
+}
+
+export const SceneTransition: React.FC<Props> = ({ children, isFirst, isLast, sfx = true }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames, fps } = useVideoConfig();
+
+  const enterFrames = Math.round(fps * 0.45);
+  const exitFrames = Math.round(fps * 0.38);
+
+  const enterProgress = isFirst
+    ? interpolate(frame, [0, Math.round(fps * 0.33)], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
+    : interpolate(frame, [0, enterFrames], [0, 1], { extrapolateRight: 'clamp', easing: Easing.out(Easing.exp) });
+
+  const exitStart = Math.max(enterFrames, durationInFrames - exitFrames);
+  const exitProgress = isLast
+    ? 0
+    : interpolate(frame, [exitStart, durationInFrames], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.in(Easing.cubic),
+      });
+
+  const opacity = enterProgress * (1 - exitProgress);
+  const scale = interpolate(enterProgress, [0, 1], [0.95, 1]) * interpolate(exitProgress, [0, 1], [1, 1.04]);
+  const translateY = interpolate(enterProgress, [0, 1], [28, 0]) - interpolate(exitProgress, [0, 1], [0, 18]);
+  const blurPx = interpolate(enterProgress, [0, 1], [8, 0]) + interpolate(exitProgress, [0, 1], [0, 6]);
+
+  return (
+    <AbsoluteFill
+      style={{
+        opacity,
+        transform: `translate3d(0, ${translateY}px, 0) scale(${scale})`,
+        filter: blurPx > 0.2 ? `blur(${blurPx.toFixed(1)}px)` : undefined,
+      }}
+    >
+      {sfx && !isFirst && <Audio src={staticFile('sfx/whoosh.mp3')} volume={0.22} />}
+      {children}
+    </AbsoluteFill>
+  );
+};

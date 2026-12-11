@@ -1,0 +1,98 @@
+<p align="center">
+  <img src="assets/social-preview.png" alt="CodeReel Banner" width="100%" />
+</p>
+
+<h1 align="center">CodeReel 🎬</h1>
+
+<p align="center">
+  <strong>Turn Any Idea, Repo, or Lesson into a 4K 60fps Video — With a Single Prompt.</strong>
+</p>
+
+<p align="center">
+  English | <a href="README_ZH.md">简体中文</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Resolution-2K%20%2F%204K%2060fps-22C55E?style=flat-square" alt="4K 60fps" />
+  <img src="https://img.shields.io/badge/Engine-Remotion%20Embedded-6366F1?style=flat-square" alt="Remotion" />
+  <img src="https://img.shields.io/badge/Visuals-Real%20UI%20%2B%20Nano%20Banana%203-0EA5E9?style=flat-square" alt="Visuals" />
+  <img src="https://img.shields.io/badge/License-MIT-F8FAFC?style=flat-square" alt="License" />
+</p>
+
+---
+
+**CodeReel** is a self-contained **AI Agent Skill** that turns **software repositories, product launches, and technical courses** into studio-grade **2K / 4K 60fps** videos locally—with zero manual video editing and zero changes to your project's `package.json`.
+
+### Why CodeReel?
+
+- **Real UI First for Software**: When showcasing a repo or app, CodeReel learns how to run the software and captures **real 2x screenshots or live UI recordings** (`ego-browser` / Playwright) with spotlight camera zoom, animated cursor clicks, and glass glare sweeps.
+- **0-Credit Concept Art for Tutorials**: For educational explainers and lectures, CodeReel automatically calls Google Flow's **Nano Banana 3** (0 credits) to generate cohesive visual metaphors interleaved with code line spotlights and Mermaid diagrams.
+- **4K 60fps Cinema Motion**: OLED ambient mesh backdrop, blur-zoom scene transitions, kinetic typography, terminal progress bars, and crisp static whole-sentence subtitles.
+- **Full Audio Pipeline**: Free neural TTS voiceover (`edge-tts >= 7.3.0`) with 3x backoff retry and exact audio-synced pacing, **5 built-in royalty-free BGM tracks**, and frame-accurate micro-SFX (`whoosh`, `click`, `pop`).
+- **Dual Mode & Dual Aspect**: Fast-paced **Promo Trailers** (`promo`) and structured **Tutorials** (`tutorial`) in both `16:9` (YouTube / Bilibili / GitHub / X) and `9:16` (Shorts / Reels / Xiaohongshu / Douyin).
+
+---
+
+### One-Line Install
+
+Copy and run one command to install **CodeReel** into your AI coding agent's global skill directory:
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/Arisasy/CodeReel.git "$env:USERPROFILE\.agents\skills\CodeReel"
+```
+
+**macOS / Linux:**
+```bash
+git clone https://github.com/Arisasy/CodeReel.git ~/.agents/skills/CodeReel
+```
+
+> Works out of the box with **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any agent supporting `.agents/skills/` (`SKILL.md`).
+
+#### Prerequisites
+- **Node.js 18+** & local **Chrome / Edge** (reused automatically—no extra 150MB Chromium download)
+- **FFmpeg** on `PATH` (for encoding & optional GIF export)
+- **edge-tts >= 7.3.0** (free neural voiceover, no API key): `pip install -U edge-tts`
+- *(Optional)* **Google Flow MCP** for 0-credit **Nano Banana 3** concept art & cover generation
+
+---
+
+### Usage
+
+#### 1. Ask your AI Agent (Recommended)
+Just talk to your agent in any workspace:
+> *"Use CodeReel to create a 30s 4K 60fps launch trailer for this repo."*
+> *"Use CodeReel to make a 2-minute tutorial explaining Induction Motor MMF balance with Nano Banana 3 diagrams."*
+
+CodeReel will first confirm your target duration, mode, and resolution (`1440p` 2K or `4k`), render a fast `--draft` preview, and export the final high-bitrate MP4.
+
+#### 2. Run CLI Directly
+```bash
+# Interactive Remotion Studio preview
+node bin/cli.mjs preview examples/promo.storyboard.json --local
+
+# Fast half-res draft (~20s) to check pacing & voiceover
+node bin/cli.mjs render examples/promo.storyboard.json --draft --out out/draft.mp4
+
+# Final 2K or 4K 60fps production render (GPU acceleration + 10x concurrency)
+node bin/cli.mjs render examples/promo.storyboard.json --res 1440p --fps 60 --out out/trailer-2k.mp4
+node bin/cli.mjs render examples/promo.storyboard.json --res 4k --fps 60 --out out/trailer-4k.mp4
+```
+
+---
+
+### Built-in BGM Tracks
+
+| Track | Vibe | Best For |
+| :--- | :--- | :--- |
+| `bgm/cyber-pulse.mp3` | 120 BPM punchy synth beat | Fast-paced 30s promo trailers |
+| `bgm/upbeat-launch.mp3` | 116 BPM bright major groove | Product launches & social teasers |
+| `bgm/ambient-tech.mp3` | Warm tech arpeggio | Versatile SaaS & dev tools |
+| `bgm/lofi-coding.mp3` | 84 BPM mellow electric piano | Deep tutorials & code walkthroughs |
+| `bgm/minimal-piano.mp3` | Airy Apple-Keynote piano | Minimalist & design-forward apps |
+
+---
+
+### License
+
+[MIT](LICENSE)

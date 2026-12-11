@@ -1,0 +1,98 @@
+<p align="center">
+  <img src="assets/social-preview.png" alt="CodeReel 封面" width="100%" />
+</p>
+
+<h1 align="center">CodeReel 🎬</h1>
+
+<p align="center">
+  <strong>一句话，把任何创意、代码仓库或知识点变成 4K 60fps 电影级视频。</strong>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> | 简体中文
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/画质-2K%20%2F%204K%2060fps-22C55E?style=flat-square" alt="4K 60fps" />
+  <img src="https://img.shields.io/badge/引擎-内嵌%20Remotion-6366F1?style=flat-square" alt="Remotion" />
+  <img src="https://img.shields.io/badge/视觉-真实UI%20%2B%20Nano%20Banana%203-0EA5E9?style=flat-square" alt="视觉" />
+  <img src="https://img.shields.io/badge/协议-MIT-F8FAFC?style=flat-square" alt="License" />
+</p>
+
+---
+
+**CodeReel** 是一个开箱即用的 **AI Agent Skill**，无需手动剪辑、不污染业务仓库的 `package.json`，在本地即可将**开源项目、软件产品或课程知识点**自动渲染为 **2K / 4K 60fps** 高级宣传片或教学视频。
+
+### 核心亮点
+
+- **软件宣传强制真实 UI**：面对代码仓库，Agent 会先学会安装与运行软件，自动采集 **2x 视网膜真实界面截图或录屏**（支持 `ego-browser` 与 Playwright），叠加镜头推近特写、鼠标点击波纹与玻璃高光扫过动效。
+- **教学科普 0 积分无限配图**：面对知识点讲解或课程视频，自动调用 Google Flow 的 **Nano Banana 3**（0 积分）按时长批量生成风格统一的概念插画，与代码逐行聚光灯、Mermaid 流程图穿插呈现。
+- **4K 60fps 电影级动效引擎**：内置 OLED 动态流光背景、景深模糊转场、动能文字扫光、终端打字进度条与清晰静态整句字幕；默认开启 GPU 加速与 10 并发。
+- **完整免费音频管线**：免费神经语音播音（`edge-tts >= 7.3.0`，3 次退避重试、严禁机械音兜底），内置 **5 首免版权风格 BGM** 与帧级微交互音效（`whoosh` / `click` / `pop`）。
+- **双模式 + 横竖屏一键切换**：同时支持快节奏 **宣传片（`promo`）** 与 **教学讲解（`tutorial`）**，一套剧本无缝导出 `16:9`（B站/YouTube/GitHub/X）与 `9:16`（小红书/抖音/Shorts）。
+
+---
+
+### 1 行命令抄作业安装
+
+复制下面一行命令，将 **CodeReel** 安装到全局 Skill 目录即可在任意项目中自动触发：
+
+**Windows (PowerShell)：**
+```powershell
+git clone https://github.com/Arisasy/CodeReel.git "$env:USERPROFILE\.agents\skills\CodeReel"
+```
+
+**macOS / Linux：**
+```bash
+git clone https://github.com/Arisasy/CodeReel.git ~/.agents/skills/CodeReel
+```
+
+> 兼容 **Antigravity**、**Claude Code**、**Cursor**、**Codex** 等所有支持 `.agents/skills/`（`SKILL.md`）规范的 AI Agent。
+
+#### 本地前置依赖
+- **Node.js 18+** 与本机 **Chrome / Edge**（自动复用，无需重复下载 150MB 浏览器）
+- **FFmpeg**（用于视频封装与可选 GIF 导出）
+- **edge-tts >= 7.3.0**（免费免 Key 神经播音）：`pip install -U edge-tts`
+- *（可选）* **Google Flow MCP**：用于 0 积分调用 **Nano Banana 3** 生成教学概念图与封面
+
+---
+
+### 使用方式
+
+#### 1. 直接用自然语言指挥 Agent（推荐）
+在任意项目或空白对话中直接提问：
+> *“使用 CodeReel 给当前仓库做一个 30 秒的 4K 60fps 发布宣传片。”*
+> *“使用 CodeReel 做一个 1 分钟的电机学教学视频，讲解异步电机磁动势平衡与励磁电流。”*
+
+Agent 会先向你确认目标时长、分辨率（2K / 4K）和画幅，先出 `--draft` 草稿核对节奏，再渲染终版成片。
+
+#### 2. 命令行直接调用
+```bash
+# 打开 Remotion Studio 实时预览
+node bin/cli.mjs preview examples/promo.storyboard.json --local
+
+# 快速草稿（~20 秒出片，含完整音频与动效，用于核对节奏与文案）
+node bin/cli.mjs render examples/promo.storyboard.json --draft --out out/draft.mp4
+
+# 导出 2K 或 4K 60fps 正式成片（默认 GPU 加速 + 10 并发）
+node bin/cli.mjs render examples/promo.storyboard.json --res 1440p --fps 60 --out out/trailer-2k.mp4
+node bin/cli.mjs render examples/promo.storyboard.json --res 4k --fps 60 --out out/trailer-4k.mp4
+```
+
+---
+
+### 内置 5 首免版权 BGM
+
+| 路径 | 曲风 | 推荐场景 |
+| :--- | :--- | :--- |
+| `bgm/cyber-pulse.mp3` | 120 BPM 赛博脉冲电子 | 快节奏 30 秒高燃发版宣传片 |
+| `bgm/upbeat-launch.mp3` | 116 BPM 轻快活力发布 | 开源新作上线、社交媒体首发 |
+| `bgm/ambient-tech.mp3` | 温暖科技合成器 | 通用 SaaS / 开发者工具百搭 |
+| `bgm/lofi-coding.mp3` | 84 BPM 沉浸 Lo-Fi 电钢 | 源码解析、知识科普与教学视频 |
+| `bgm/minimal-piano.mp3` | 极简清透钢琴 | 极简效率工具、浅色设计类软件 |
+
+---
+
+### 开源协议
+
+[MIT](LICENSE)

@@ -1,0 +1,48 @@
+{
+  "mode": "tutorial",
+  "aspectRatio": "16:9",
+  "theme": "saas-dark",
+  "fps": 30,
+  "brandName": "AuthFlow Tutorial",
+  "watermark": true,
+  "voice": {
+    "provider": "edge-tts",
+    "voiceId": "zh-CN-YunxiNeural",
+    "rate": "+10%"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "stepTitle": "引言",
+      "narration": "今天三分钟带你看懂 JWT 无感刷新机制，告别登录态突然过期。",
+      "badge": "源码原理解析",
+      "title": "3 分钟吃透 JWT 无感刷新",
+      "subtitle": "从并发请求拦截到 Token 自动续期"
+    },
+    {
+      "type": "mermaid",
+      "stepTitle": "核心流程",
+      "narration": "核心思路很简单：当请求返回 401 时，先锁住刷新队列，拿到新 Token 后重放所有挂起的请求。",
+      "diagram": "flowchart LR\n  A[API Request] -->|401 Expired| B[Refresh Queue]\n  B -->|Single Refresh| C[Auth Server]\n  C -->|New Token| D[Replay Requests]"
+    },
+    {
+      "type": "code-walkthrough",
+      "stepTitle": "拦截器实现",
+      "narration": "来看拦截器代码。第二行判断是否正在刷新，第四行把并发请求暂存进队列，拿到新凭证后统一重放。",
+      "lang": "typescript",
+      "code": "if (res.status === 401) {\n  if (!isRefreshing) {\n    isRefreshing = true;\n    const token = await refreshToken();\n    replayQueue(token);\n  }\n  return enqueueRequest(req);\n}",
+      "focusSteps": [
+        { "lines": [2, 3], "atProgress": 0.15, "note": "互斥锁防止重复刷新" },
+        { "lines": [4, 5], "atProgress": 0.5, "note": "续期后统一重放队列" },
+        { "lines": [7], "atProgress": 0.8, "note": "并发请求挂起等待" }
+      ]
+    },
+    {
+      "type": "cta",
+      "stepTitle": "总结",
+      "narration": "完整源码已经放在仓库里，欢迎 Star 收藏。",
+      "repo": "github.com/your-handle/code-to-video",
+      "badge": "点赞 + Star 收藏"
+    }
+  ]
+}

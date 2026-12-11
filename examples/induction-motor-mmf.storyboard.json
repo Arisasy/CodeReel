@@ -1,0 +1,80 @@
+{
+  "mode": "tutorial",
+  "aspectRatio": "16:9",
+  "resolution": "1440p",
+  "theme": "saas-dark",
+  "fps": 60,
+  "brandName": "CodeReel 电机学精讲",
+  "watermark": true,
+  "sfx": true,
+  "voice": {
+    "provider": "edge-tts",
+    "voiceId": "zh-CN-YunxiNeural",
+    "rate": "+12%"
+  },
+  "bgm": {
+    "file": "bgm/lofi-coding.mp3",
+    "volume": 0.14
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "stepTitle": "核心问题",
+      "badge": "电机学 · 异步电机核心精讲",
+      "title": "异步电机磁动势平衡",
+      "subtitle": "为什么负载猛增，励磁电流和主磁通却几乎不变？",
+      "highlights": ["深入电机内部", "动态等效电路", "磁动势平衡方程"],
+      "narration": "异步电机负载突然加大时，为什么定子电流飙升，而励磁电流却几乎不变？今天一分钟彻底讲透。"
+    },
+    {
+      "type": "image-showcase",
+      "stepTitle": "深入定子",
+      "image": "C:\\Users\\YhTO2\\flow-mcp-out\\CodeReelMotorAndCover\\clip-02.jpeg",
+      "effect": "ken-burns",
+      "caption": "深入电机内部：三相定子绕组建立气隙旋转磁场",
+      "highlights": ["三相交流励磁", "气隙旋转磁场 Φₘ"],
+      "narration": "先深入电机内部。定子绕组通入三相对称交流电，在气隙中建立起同步转速旋转的主磁场。"
+    },
+    {
+      "type": "image-showcase",
+      "stepTitle": "磁通恒定",
+      "image": "C:\\Users\\YhTO2\\flow-mcp-out\\CodeReelMotorAndCover\\clip-03.jpeg",
+      "effect": "3d-tilt",
+      "caption": "电压与频率锁定主磁通：U₁ ≈ E₁ = 4.44 f₁ N₁ kₙ₁ Φₘ",
+      "highlights": ["外加电压恒定", "主磁通 Φₘ 锁定"],
+      "narration": "只要外加电源电压和频率不变，定子感应电动势就基本不变，这就像一把锁，死死稳住了主磁通的大小。"
+    },
+    {
+      "type": "image-showcase",
+      "stepTitle": "去磁对抗",
+      "image": "C:\\Users\\YhTO2\\flow-mcp-out\\CodeReelMotorAndCover\\clip-04.jpeg",
+      "effect": "ken-burns",
+      "caption": "加载去磁与定子瞬时补偿：F₁ + F₂ = Fₘ",
+      "highlights": ["转子电流去磁 F₂", "定子瞬时补偿 I₁′"],
+      "narration": "当轴上加上重负载，转子电流增大并产生去磁磁动势，试图削弱主磁通。但定子会瞬间从电网多吸电流，把去磁效应完全抵消。"
+    },
+    {
+      "type": "circuit-diagram",
+      "stepTitle": "等效电路",
+      "title": "T 型等效电路动态解析：I₁ = Iₘ + (-I₂′)",
+      "durationSec": 14,
+      "narration": "看 T 型等效电路就一目了然：空载时电流只走中间绿色励磁支路，建立主磁通；加上负载后，右侧橙色转子支路电流激增，左侧定子电流同步叠加补偿，而中间励磁支路始终稳如泰山。"
+    },
+    {
+      "type": "image-showcase",
+      "stepTitle": "总结规律",
+      "image": "C:\\Users\\YhTO2\\flow-mcp-out\\CodeReelMotorAndCover\\clip-05.jpeg",
+      "effect": "3d-tilt",
+      "caption": "核心口诀：电压定磁通，负载定电流，励磁稳不变",
+      "highlights": ["电压定磁通 Φₘ", "负载定电流 I₂′", "励磁 Iₘ 恒定"],
+      "narration": "记住三句话：电源电压决定主磁通，机械负载决定转子电流，定子自动补偿，维持磁动势完美平衡。"
+    },
+    {
+      "type": "cta",
+      "stepTitle": "完结",
+      "badge": "Made with CodeReel",
+      "repo": "Turn Any Idea, Repo, or Lesson into 4K 60fps",
+      "narration": "觉得直观好懂，欢迎点赞收藏，用 CodeReel 一键生成你的下一支硬核科普视频。"
+    }
+  ]
+}

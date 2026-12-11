@@ -1,0 +1,39 @@
+{
+  "mode": "promo",
+  "aspectRatio": "16:9",
+  "theme": "saas-dark",
+  "fps": 30,
+  "brandName": "code-to-video",
+  "watermark": true,
+  "scenes": [
+    {
+      "type": "hook",
+      "durationSec": 3.5,
+      "badge": "Remotion + Nano Banana 3",
+      "title": "Code to Video in 30s",
+      "subtitle": "Turn any GitHub repo into a launch trailer or tutorial"
+    },
+    {
+      "type": "terminal",
+      "durationSec": 5,
+      "command": "npx code-to-video render storyboard.json",
+      "output": "✔ Analyzing repo & git log...\n✔ Generating 0-credit visuals via Nano Banana 3...\n✔ Rendering 1080p MP4 + GIF"
+    },
+    {
+      "type": "code-walkthrough",
+      "durationSec": 6,
+      "lang": "json",
+      "code": "{\n  \"mode\": \"tutorial\",\n  \"aspectRatio\": \"16:9\",\n  \"voice\": { \"provider\": \"edge-tts\" }\n}",
+      "focusSteps": [
+        { "lines": [2], "atProgress": 0.1, "note": "Switch between Promo & Tutorial" },
+        { "lines": [4], "atProgress": 0.55, "note": "Auto-sync timeline to narration" }
+      ]
+    },
+    {
+      "type": "cta",
+      "durationSec": 4,
+      "repo": "github.com/your-handle/code-to-video",
+      "badge": "Star on GitHub"
+    }
+  ]
+}
