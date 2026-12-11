@@ -104,23 +104,42 @@ export const MotorCircuitScene: React.FC<Props> = ({ scene, theme }) => {
     [150, 460],
   ];
 
-  const phaseCards = [
-    {
-      title: '1. 空载建磁',
-      formula: 'U₁ ≈ E₁ = 4.44 f₁ N₁ kₙ₁ Φₘ',
-      desc: '电源电压频率不变 → 主磁通 Φₘ 恒定',
-    },
-    {
-      title: '2. 加载去磁',
-      formula: '负载 ↑ ⇒ 转差率 s ↑ ⇒ I₂ ↑',
-      desc: '转子磁动势 F₂ 企图削弱主磁通 Φₘ',
-    },
-    {
-      title: '3. 磁动势平衡',
-      formula: 'F₁ + F₂ = Fₘ  ⇒  I₁ = Iₘ + (-I₂′)',
-      desc: '定子瞬时增大电流抵消 F₂，励磁电流 Iₘ 不变',
-    },
-  ];
+  const isEn = !/[\u4e00-\u9fff]/.test(`${scene.title || ''} ${scene.narration || ''}`);
+  const phaseCards = isEn
+    ? [
+        {
+          title: '1. No-Load Flux',
+          formula: 'U₁ ≈ E₁ = 4.44 f₁ N₁ kₙ₁ Φₘ',
+          desc: 'Fixed voltage & freq → Main flux Φₘ stays locked',
+        },
+        {
+          title: '2. Load Demagnetizing',
+          formula: 'Load ↑ ⇒ Slip s ↑ ⇒ I₂ ↑',
+          desc: 'Rotor MMF F₂ opposes & tries to weaken Φₘ',
+        },
+        {
+          title: '3. MMF Balance',
+          formula: 'F₁ + F₂ = Fₘ  ⇒  I₁ = Iₘ + (-I₂′)',
+          desc: 'Stator surges to cancel F₂; Iₘ holds steady',
+        },
+      ]
+    : [
+        {
+          title: '1. 空载建磁',
+          formula: 'U₁ ≈ E₁ = 4.44 f₁ N₁ kₙ₁ Φₘ',
+          desc: '电源电压频率不变 → 主磁通 Φₘ 恒定',
+        },
+        {
+          title: '2. 加载去磁',
+          formula: '负载 ↑ ⇒ 转差率 s ↑ ⇒ I₂ ↑',
+          desc: '转子磁动势 F₂ 企图削弱主磁通 Φₘ',
+        },
+        {
+          title: '3. 磁动势平衡',
+          formula: 'F₁ + F₂ = Fₘ  ⇒  I₁ = Iₘ + (-I₂′)',
+          desc: '定子瞬时增大电流抵消 F₂，励磁电流 Iₘ 不变',
+        },
+      ];
 
   return (
     <div
@@ -196,13 +215,13 @@ export const MotorCircuitScene: React.FC<Props> = ({ scene, theme }) => {
 
           {/* Subtle Region Labels */}
           <rect x="65" y="40" width="535" height="460" rx="18" fill="rgba(56, 189, 248, 0.04)" stroke="rgba(56, 189, 248, 0.2)" strokeDasharray="6 6" />
-          <text x="95" y="78" fill="#38BDF8" fontSize="22" fontWeight="700">定子绕组侧 (Stator)</text>
+          <text x="95" y="78" fill="#38BDF8" fontSize="22" fontWeight="700">{isEn ? 'Stator Winding' : '定子绕组侧 (Stator)'}</text>
 
           <rect x="615" y="40" width="210" height="460" rx="18" fill="rgba(34, 197, 94, 0.06)" stroke="rgba(34, 197, 94, 0.35)" strokeWidth="1.5" />
-          <text x="720" y="78" textAnchor="middle" fill="#4ADE80" fontSize="21" fontWeight="700">励磁支路 (恒定)</text>
+          <text x="720" y="78" textAnchor="middle" fill="#4ADE80" fontSize="21" fontWeight="700">{isEn ? 'Magnetizing' : '励磁支路 (恒定)'}</text>
 
           <rect x="840" y="40" width="535" height="460" rx="18" fill={`rgba(249, 115, 22, ${0.03 + loadLevel * 0.06})`} stroke={`rgba(249, 115, 22, ${0.2 + loadLevel * 0.45})`} strokeDasharray="6 6" />
-          <text x="870" y="78" fill="#FB923C" fontSize="22" fontWeight="700">转子折算侧 (Rotor · 负载变化)</text>
+          <text x="870" y="78" fill="#FB923C" fontSize="22" fontWeight="700">{isEn ? 'Rotor Side (Load Branch)' : '转子折算侧 (Rotor · 负载变化)'}</text>
 
           {/* Base Circuit Wires */}
           {/* Stator top wire (thickens when compensation kicks in) */}
@@ -226,7 +245,7 @@ export const MotorCircuitScene: React.FC<Props> = ({ scene, theme }) => {
           <line x1="150" y1="150" x2="150" y2="259" stroke="#38BDF8" strokeWidth="4" />
           <line x1="150" y1="351" x2="150" y2="460" stroke="#64748B" strokeWidth="3.5" />
           <path d="M 126 305 Q 138 282 150 305 T 174 305" fill="none" stroke="#38BDF8" strokeWidth="3.5" />
-          <text x="150" y="388" textAnchor="middle" fill="#F8FAFC" fontSize="24" fontWeight="700">U₁ (恒定)</text>
+          <text x="150" y="388" textAnchor="middle" fill="#F8FAFC" fontSize="24" fontWeight="700">{isEn ? 'U₁ (Fixed)' : 'U₁ (恒定)'}</text>
 
           {/* Stator Impedance Blocks: R1 & jX1 */}
           <rect x="255" y="128" width="96" height="44" rx="8" fill="#0F172A" stroke="#38BDF8" strokeWidth="3" />
@@ -245,7 +264,7 @@ export const MotorCircuitScene: React.FC<Props> = ({ scene, theme }) => {
           {/* Constant Flux Indicator Badge */}
           <g transform={`translate(720, 405) scale(${fluxPulse})`}>
             <rect x="-76" y="-22" width="152" height="44" rx="22" fill="#14532D" stroke="#4ADE80" strokeWidth="2.5" />
-            <text x="0" y="8" textAnchor="middle" fill="#F0FDF4" fontSize="20" fontWeight="800">Φₘ ≈ 恒定</text>
+            <text x="0" y="8" textAnchor="middle" fill="#F0FDF4" fontSize="20" fontWeight="800">{isEn ? 'Φₘ ≈ Const' : 'Φₘ ≈ 恒定'}</text>
           </g>
 
           {/* Rotor Impedance Blocks: jX2' & R2'/s */}
@@ -255,7 +274,7 @@ export const MotorCircuitScene: React.FC<Props> = ({ scene, theme }) => {
           <rect x="1185" y="245" width="130" height="106" rx="12" fill="#2A1408" stroke="#F97316" strokeWidth={3 + loadLevel * 2} filter={loadLevel > 0.4 ? 'url(#glowAmber)' : undefined} />
           <text x="1250" y="292" textAnchor="middle" fill="#FFEDD5" fontSize="24" fontWeight="800">R₂′ / s</text>
           <text x="1250" y="328" textAnchor="middle" fill="#FDBA74" fontSize="18" fontWeight="600">
-            {loadLevel < 0.25 ? '空载 s ≈ 0' : `带载 s = ${(0.01 + loadLevel * 0.04).toFixed(2)}`}
+            {loadLevel < 0.25 ? (isEn ? 'No-Load s≈0' : '空载 s ≈ 0') : `${isEn ? 'Load' : '带载'} s = ${(0.01 + loadLevel * 0.04).toFixed(2)}`}
           </text>
 
           {/* Junction Nodes */}
@@ -264,11 +283,11 @@ export const MotorCircuitScene: React.FC<Props> = ({ scene, theme }) => {
 
           {/* Current Labels & Arrows */}
           <text x="390" y="110" textAnchor="middle" fill="#38BDF8" fontSize="24" fontWeight="800">
-            {loadLevel < 0.3 ? 'I₁ ≈ Iₘ →' : 'I₁ = Iₘ + (-I₂′)  激增 →'}
+            {loadLevel < 0.3 ? 'I₁ ≈ Iₘ →' : isEn ? 'I₁ = Iₘ + (-I₂′) Surge →' : 'I₁ = Iₘ + (-I₂′)  激增 →'}
           </text>
           <text x="772" y="192" fill="#4ADE80" fontSize="23" fontWeight="800">↓ Iₘ</text>
           <text x="1080" y="110" textAnchor="middle" fill="#FB923C" fontSize="24" fontWeight="800" opacity={0.3 + loadLevel * 0.7}>
-            -I₂′ (负载分量) →
+            {isEn ? '-I₂′ (Load) →' : '-I₂′ (负载分量) →'}
           </text>
 
           {/* Animated Current Flow Particles */}

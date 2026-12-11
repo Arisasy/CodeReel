@@ -23,6 +23,22 @@
 
 **CodeReel** is a self-contained **AI Agent Skill** that turns **software repositories, product launches, and technical courses** into studio-grade **2K / 4K 60fps** videos locally—with zero manual video editing and zero changes to your project's `package.json`.
 
+---
+
+### Live Demos
+
+> **Note:** To fit GitHub's 10 MB README upload limit, the previews below are **compressed to 1080p 30fps (< 8 MB)**. CodeReel natively renders crisp **2K / 4K 60fps** high-bitrate videos locally.
+
+#### 1. Promo Mode — Software Launch Trailer (Real UI + Spotlight Cursor + Neural Voiceover) *(Compressed 1080p Preview)*
+
+https://github.com/user-attachments/assets/825c0f4d-aad1-4b61-96c7-20aeda7346b0
+
+#### 2. Tutorial Mode — Induction Motor MMF Balance (Nano Banana 3 + Animated T-Circuit Schematic) *(Compressed 1080p Preview)*
+
+https://github.com/user-attachments/assets/528ff31b-f31c-4f66-bd0f-6c751226270c
+
+---
+
 ### Why CodeReel?
 
 - **Real UI First for Software**: When showcasing a repo or app, CodeReel learns how to run the software and captures **real 2x screenshots or live UI recordings** (`ego-browser` / Playwright) with spotlight camera zoom, animated cursor clicks, and glass glare sweeps.

@@ -23,6 +23,22 @@
 
 **CodeReel** 是一个开箱即用的 **AI Agent Skill**，无需手动剪辑、不污染业务仓库的 `package.json`，在本地即可将**开源项目、软件产品或课程知识点**自动渲染为 **2K / 4K 60fps** 高级宣传片或教学视频。
 
+---
+
+### 成片演示
+
+> **说明**：受 GitHub 单个附件 10 MB 体积限制，下方演示为**压缩后的 1080p 30fps 预览版（< 8 MB）**；CodeReel 本地默认支持原生导出 **2K / 4K 60fps** 高码率无损质感成片。
+
+#### 1. 宣传片模式（Promo）— 开源软件发布预告（真实界面截图 + 鼠标特写 + 云希播音）*（压缩后预览版）*
+
+https://github.com/user-attachments/assets/f18d83c7-47d1-431f-80a8-aaab024dd7cc
+
+#### 2. 教学模式（Tutorial）— 异步电机磁动势平衡精讲（Nano Banana 3 + 动态 T 型等效电路）*（压缩后预览版）*
+
+https://github.com/user-attachments/assets/0670195d-5639-4f52-afd7-980d70558427
+
+---
+
 ### 核心亮点
 
 - **软件宣传强制真实 UI**：面对代码仓库，Agent 会先学会安装与运行软件，自动采集 **2x 视网膜真实界面截图或录屏**（支持 `ego-browser` 与 Playwright），叠加镜头推近特写、鼠标点击波纹与玻璃高光扫过动效。
