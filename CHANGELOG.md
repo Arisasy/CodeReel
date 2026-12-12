@@ -4,7 +4,7 @@
 
 ---
 
-## [v3.0.0] - 2026-12-12
+## [v1.3.0] - 2026-12-12
 
 ### English
 - **3 New Distinct Visual Themes (Now 6 Themes Total)**:
