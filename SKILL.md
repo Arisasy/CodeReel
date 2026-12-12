@@ -47,7 +47,17 @@ Write `./.codereel/storyboard.json` conforming to `schema/storyboard.schema.json
 - **Neural Voiceover**:
   - `"voice": { "provider": "edge-tts", "voiceId": "zh-CN-YunxiNeural", "rate": "+20%" }` (or `zh-CN-XiaoxiaoNeural` / English neural voices).
   - **Strict rule**: Never fall back to robotic local OS voices. `cli.mjs` retries `edge-tts` up to 3 times with backoff and aborts cleanly if unavailable.
-- **UI Showcase Scenes**: Use `effect: "spotlight-zoom"` with `focusPoint: { x, y, scale: 1.38, click: true }` and `highlights: ["Tag 1", "Tag 2"]`, or `video: "./assets/clip.mp4"` for recorded interactions.
+- **Built-in Shot Library (10 Cinema Scene Types)**:
+  - `hook`: Kinetic staggered headline + light shimmer + feature pills
+  - `image-showcase`: Real UI screenshots (`spotlight-zoom`, animated cursor clicks, glass glare) or live recorded clips (`video`)
+  - `bento-grid`: Apple-Keynote style 4–6 card feature grid (`cards: [{ title, value, subtitle, span, accent, icon }]`)
+  - `metric-counter`: Animated numeric roll-up + benchmark progress bars (`metrics: [{ label, from, to, unit, delta }]`)
+  - `split-compare`: Laser-divider Before/After image wipe (`leftImage`/`rightImage`) or side-by-side workflow cards (`leftPoints`/`rightPoints`)
+  - `terminal`: 3D camera push-in + typewriter command + animated progress bar + `pop` SFX
+  - `code-walkthrough`: Line-numbered code spotlight with progressive dimming & callout notes
+  - `mermaid`: Animated flow/architecture diagrams
+  - `circuit-diagram`: Bilingual animated T-type induction motor equivalent circuit schematic
+  - `cta`: Pulsing radar ring + shimmer CTA button & repo address
 
 ## 4. Three-Step Local Render & QA Workflow
 

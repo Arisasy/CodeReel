@@ -43,7 +43,7 @@ https://github.com/user-attachments/assets/528ff31b-f31c-4f66-bd0f-6c751226270c
 
 - **Real UI First for Software**: When showcasing a repo or app, CodeReel learns how to run the software and captures **real 2x screenshots or live UI recordings** (`ego-browser` / Playwright) with spotlight camera zoom, animated cursor clicks, and glass glare sweeps.
 - **0-Credit Concept Art for Tutorials**: For educational explainers and lectures, CodeReel automatically calls Google Flow's **Nano Banana 3** (0 credits) to generate cohesive visual metaphors interleaved with code line spotlights and Mermaid diagrams.
-- **4K 60fps Cinema Motion**: OLED ambient mesh backdrop, blur-zoom scene transitions, kinetic typography, terminal progress bars, and crisp static whole-sentence subtitles.
+- **10 Cinema Shot Components**: Includes Apple-style **Bento Grid** (`bento-grid`), animated **Metric Counter** (`metric-counter`), laser-divider **Before/After Split Compare** (`split-compare`), spotlight UI zoom (`image-showcase`), animated **T-Circuit Schematic** (`circuit-diagram`), code spotlight (`code-walkthrough`), terminal progress bar, Mermaid diagrams, kinetic hook, and radar-pulse CTA.
 - **Full Audio Pipeline**: Free neural TTS voiceover (`edge-tts >= 7.3.0`) with 3x backoff retry and exact audio-synced pacing, **5 built-in royalty-free BGM tracks**, optional **120 BPM beat-locked cuts**, and frame-accurate SFX (`whoosh`, `click`, `pop`, `rise`, `impact`).
 - **Instant Keyframe QA (`peek`)**: Export peak-frame PNG stills of every scene in seconds before committing to a 4K 60fps render.
 - **Dual Mode & Dual Aspect**: Fast-paced **Promo Trailers** (`promo`) and structured **Tutorials** (`tutorial`) in both `16:9` (YouTube / Bilibili / GitHub / X) and `9:16` (Shorts / Reels / Xiaohongshu / Douyin).
@@ -52,14 +52,17 @@ https://github.com/user-attachments/assets/528ff31b-f31c-4f66-bd0f-6c751226270c
 
 ### One-Line Install
 
-Copy and run one command to install **CodeReel** into your AI coding agent's global skill directory:
+**Option 1 — Skills CLI (Recommended, works across Claude Code / Codex / Cursor / Antigravity):**
+```bash
+npx skills add Arisasy/CodeReel
+```
 
-**Windows (PowerShell):**
+**Option 2 — Git Clone (Windows PowerShell):**
 ```powershell
 git clone https://github.com/Arisasy/CodeReel.git "$env:USERPROFILE\.agents\skills\CodeReel"
 ```
 
-**macOS / Linux:**
+**Option 3 — Git Clone (macOS / Linux):**
 ```bash
 git clone https://github.com/Arisasy/CodeReel.git ~/.agents/skills/CodeReel
 ```

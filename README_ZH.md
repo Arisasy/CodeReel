@@ -43,7 +43,7 @@ https://github.com/user-attachments/assets/0670195d-5639-4f52-afd7-980d70558427
 
 - **软件宣传强制真实 UI**：面对代码仓库，Agent 会先学会安装与运行软件，自动采集 **2x 视网膜真实界面截图或录屏**（支持 `ego-browser` 与 Playwright），叠加镜头推近特写、鼠标点击波纹与玻璃高光扫过动效。
 - **教学科普 0 积分无限配图**：面对知识点讲解或课程视频，自动调用 Google Flow 的 **Nano Banana 3**（0 积分）按时长批量生成风格统一的概念插画，与代码逐行聚光灯、Mermaid 流程图穿插呈现。
-- **4K 60fps 电影级动效引擎**：内置 OLED 动态流光背景、景深模糊转场、动能文字扫光、终端打字进度条与清晰静态整句字幕；默认开启 GPU 加速与 10 并发。
+- **10 套电影级高颜值镜头组件库**：内置苹果发布会风 **Bento 多卡片网格（`bento-grid`）**、**性能数字跳动对比（`metric-counter`）**、**激光拉帘左右分屏对比（`split-compare`）**、真实 UI 镜头特写（`image-showcase`）、中英双语**动态电路原理图（`circuit-diagram`）**、代码逐行聚光灯、终端进度条、Mermaid 流程图、动能开场与雷达波纹结尾。
 - **完整免费音频管线**：免费神经语音播音（`edge-tts >= 7.3.0`，3 次退避重试、严禁机械音兜底），内置 **5 首免版权风格 BGM**、可选 **120 BPM 拍点卡点转场** 与 5 种帧级音效（`whoosh` / `click` / `pop` / `rise` / `impact`）。
 - **秒级关键帧预检（`peek`）**：渲染 4K 终版前可数秒内一键导出每一幕峰值时刻的静态截图，提前排查文字溢出或排版问题。
 - **双模式 + 横竖屏一键切换**：同时支持快节奏 **宣传片（`promo`）** 与 **教学讲解（`tutorial`）**，一套剧本无缝导出 `16:9`（B站/YouTube/GitHub/X）与 `9:16`（小红书/抖音/Shorts）。
@@ -52,14 +52,17 @@ https://github.com/user-attachments/assets/0670195d-5639-4f52-afd7-980d70558427
 
 ### 1 行命令抄作业安装
 
-复制下面一行命令，将 **CodeReel** 安装到全局 Skill 目录即可在任意项目中自动触发：
+**方式 1 — Skills CLI 一键安装（最推荐，兼容 Claude Code / Codex / Cursor / Antigravity）：**
+```bash
+npx skills add Arisasy/CodeReel
+```
 
-**Windows (PowerShell)：**
+**方式 2 — Git Clone（Windows PowerShell）：**
 ```powershell
 git clone https://github.com/Arisasy/CodeReel.git "$env:USERPROFILE\.agents\skills\CodeReel"
 ```
 
-**macOS / Linux：**
+**方式 3 — Git Clone（macOS / Linux）：**
 ```bash
 git clone https://github.com/Arisasy/CodeReel.git ~/.agents/skills/CodeReel
 ```

@@ -4,6 +4,26 @@
 
 ---
 
+## [v1.2.0] - 2026-12-12
+
+### English
+- **Expanded Cinema Shot Library (3 New Components)**:
+  - **`bento-grid`**: Apple-Keynote style 4–6 card Bento feature grid with staggered spring entrances, crisp SVG icons, and specular glass glare sweep on highlighted cards.
+  - **`metric-counter`**: Animated numeric roll-up counters with glowing comparison progress bars and frame-synced completion `pop` SFX.
+  - **`split-compare`**: Before/After comparison supporting both glowing laser-divider image curtain wipes (`leftImage`/`rightImage`) and side-by-side workflow cards (`leftPoints`/`rightPoints`).
+- **One-Command Skills CLI Installation**: Added `npx skills add Arisasy/CodeReel` to both `README.md` and `README_ZH.md`.
+- **New Showcase Example**: Added `examples/v12-shots.storyboard.json` demonstrating all 3 new scene types.
+
+### 简体中文
+- **扩充高颜值镜头组件库（新增 3 套核心组件）**：
+  - **`bento-grid`（苹果发布会风 Bento 多卡片网格）**：支持 4~6 格响应式网格（16:9 三列 / 9:16 双列）、错峰弹性入场、纯 SVG 矢量图标与重点卡片玻璃扫光。
+  - **`metric-counter`（性能与跑分数字飙升对比）**：支持平滑缓动数字滚动、流光对比进度条以及数值定格瞬间的 `pop` 音效卡点。
+  - **`split-compare`（左右分屏对比）**：同时支持 Before/After **激光拉帘滑屏对比图**（`leftImage`/`rightImage`）与**双栏工作流对比卡片**（`leftPoints`/`rightPoints`）。
+- **新增 Skills CLI 一键安装**：在中英文 `README` 顶部新增 `npx skills add Arisasy/CodeReel` 一行安装命令。
+- **新增组件示例剧本**：新增 `examples/v12-shots.storyboard.json` 完整演示三套新镜头。
+
+---
+
 ## [v1.1.0] - 2026-12-11
 
 ### English

@@ -70,7 +70,18 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["hook", "terminal", "code-walkthrough", "image-showcase", "mermaid", "cta"]
+            "enum": [
+              "hook",
+              "terminal",
+              "code-walkthrough",
+              "image-showcase",
+              "mermaid",
+              "circuit-diagram",
+              "bento-grid",
+              "metric-counter",
+              "split-compare",
+              "cta"
+            ]
           },
           "durationSec": { "type": "number", "minimum": 1 },
           "stepTitle": { "type": "string" },

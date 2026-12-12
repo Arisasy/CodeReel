@@ -20,8 +20,38 @@ export interface FocusPoint {
   click?: boolean;
 }
 
+export interface BentoCard {
+  title: string;
+  subtitle?: string;
+  value?: string;
+  span?: 1 | 2;
+  accent?: boolean;
+  icon?: 'bolt' | 'shield' | 'layers' | 'cpu' | 'sparkles' | 'check';
+}
+
+export interface MetricItem {
+  label: string;
+  from?: number;
+  to: number;
+  prefix?: string;
+  unit?: string;
+  decimals?: number;
+  barPercent?: number;
+  delta?: string;
+}
+
 export interface SceneItem {
-  type: 'hook' | 'terminal' | 'code-walkthrough' | 'image-showcase' | 'mermaid' | 'circuit-diagram' | 'cta';
+  type:
+    | 'hook'
+    | 'terminal'
+    | 'code-walkthrough'
+    | 'image-showcase'
+    | 'mermaid'
+    | 'circuit-diagram'
+    | 'bento-grid'
+    | 'metric-counter'
+    | 'split-compare'
+    | 'cta';
   durationSec?: number;
   stepTitle?: string;
   narration?: string;
@@ -30,6 +60,14 @@ export interface SceneItem {
   subtitle?: string;
   badge?: string;
   highlights?: string[];
+  cards?: BentoCard[];
+  metrics?: MetricItem[];
+  leftLabel?: string;
+  rightLabel?: string;
+  leftImage?: string;
+  rightImage?: string;
+  leftPoints?: string[];
+  rightPoints?: string[];
   command?: string;
   output?: string;
   lang?: string;

@@ -155,6 +155,12 @@ function prepareStoryboard(storyboardPath, engineDir, flags, options = {}) {
     if (next.image) {
       next.image = stageFile(next.image, baseDir, stagedDir);
     }
+    if (next.leftImage) {
+      next.leftImage = stageFile(next.leftImage, baseDir, stagedDir);
+    }
+    if (next.rightImage) {
+      next.rightImage = stageFile(next.rightImage, baseDir, stagedDir);
+    }
     if (next.video) {
       next.video = stageFile(next.video, baseDir, stagedDir);
     }

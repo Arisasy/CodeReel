@@ -1,0 +1,57 @@
+{
+  "mode": "promo",
+  "aspectRatio": "16:9",
+  "resolution": "1440p",
+  "theme": "saas-dark",
+  "fps": 60,
+  "bpm": 120,
+  "beatSync": true,
+  "sfx": true,
+  "bgm": {
+    "file": "bgm/cyber-pulse.mp3",
+    "volume": 0.22
+  },
+  "brandName": "CodeReel",
+  "scenes": [
+    {
+      "type": "bento-grid",
+      "durationSec": 4,
+      "badge": "CodeReel v1.2.0",
+      "title": "Everything You Need in One Skill",
+      "cards": [
+        { "title": "4K 60fps Engine", "value": "60fps", "subtitle": "Embedded local Remotion renderer with GPU acceleration", "span": 2, "accent": true, "icon": "bolt" },
+        { "title": "Real UI Capture", "value": "2x", "subtitle": "Crisp real screenshots & clips", "icon": "shield" },
+        { "title": "Nano Banana 3", "value": "0 cr", "subtitle": "Free tutorial concept illustrations", "icon": "sparkles" },
+        { "title": "5 BGM + 5 SFX", "value": "120 BPM", "subtitle": "Beat-locked cuts & neural TTS", "span": 2, "icon": "layers" }
+      ]
+    },
+    {
+      "type": "metric-counter",
+      "durationSec": 4,
+      "title": "Built for Speed & Clarity",
+      "subtitle": "From raw repo to launch-ready video in minutes",
+      "metrics": [
+        { "label": "Setup Time", "from": 45, "to": 1, "unit": "min", "barPercent": 96, "delta": "45x faster via npx skills add" },
+        { "label": "Output Quality", "from": 720, "to": 2160, "unit": "p", "barPercent": 100, "delta": "Native 4K 60fps CRF 16" },
+        { "label": "AI Visual Cost", "from": 100, "to": 0, "prefix": "$", "barPercent": 92, "delta": "0-credit Nano Banana 3" }
+      ]
+    },
+    {
+      "type": "split-compare",
+      "durationSec": 4,
+      "title": "Manual Editing vs. CodeReel",
+      "leftLabel": "Manual Workflow",
+      "leftPoints": [
+        "Hours of screen recording & cutting",
+        "Expensive editing subscriptions",
+        "Manual voiceover & subtitle syncing"
+      ],
+      "rightLabel": "With CodeReel",
+      "rightPoints": [
+        "One prompt from idea or repo to MP4",
+        "10 cinema shot components built in",
+        "Auto neural TTS + 120 BPM beat-sync"
+      ]
+    }
+  ]
+}

@@ -12,6 +12,9 @@ import { CodeWalkthroughScene } from './components/CodeWalkthroughScene';
 import { ImageShowcaseScene } from './components/ImageShowcaseScene';
 import { MermaidScene } from './components/MermaidScene';
 import { MotorCircuitScene } from './components/MotorCircuitScene';
+import { BentoGridScene } from './components/BentoGridScene';
+import { MetricCounterScene } from './components/MetricCounterScene';
+import { SplitCompareScene } from './components/SplitCompareScene';
 import { CtaScene } from './components/CtaScene';
 
 export const MainComposition: React.FC<StoryboardProps> = (props) => {
@@ -44,6 +47,12 @@ export const MainComposition: React.FC<StoryboardProps> = (props) => {
         return <MermaidScene scene={scene} theme={theme} />;
       case 'circuit-diagram':
         return <MotorCircuitScene scene={scene} theme={theme} />;
+      case 'bento-grid':
+        return <BentoGridScene scene={scene} theme={theme} />;
+      case 'metric-counter':
+        return <MetricCounterScene scene={scene} theme={theme} sfx={sfxEnabled} />;
+      case 'split-compare':
+        return <SplitCompareScene scene={scene} theme={theme} />;
       case 'cta':
         return <CtaScene scene={scene} theme={theme} />;
       default:
