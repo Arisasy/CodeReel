@@ -44,8 +44,9 @@ https://github.com/user-attachments/assets/528ff31b-f31c-4f66-bd0f-6c751226270c
 - **Real UI First for Software**: When showcasing a repo or app, CodeReel learns how to run the software and captures **real 2x screenshots or live UI recordings** (`ego-browser` / Playwright) with spotlight camera zoom, animated cursor clicks, and glass glare sweeps.
 - **0-Credit Concept Art for Tutorials**: For educational explainers and lectures, CodeReel automatically calls Google Flow's **Nano Banana 3** (0 credits) to generate cohesive visual metaphors interleaved with code line spotlights and Mermaid diagrams.
 - **10 Cinema Shot Components**: Includes Apple-style **Bento Grid** (`bento-grid`), animated **Metric Counter** (`metric-counter`), laser-divider **Before/After Split Compare** (`split-compare`), spotlight UI zoom (`image-showcase`), animated **T-Circuit Schematic** (`circuit-diagram`), code spotlight (`code-walkthrough`), terminal progress bar, Mermaid diagrams, kinetic hook, and radar-pulse CTA.
-- **Full Audio Pipeline**: Free neural TTS voiceover (`edge-tts >= 7.3.0`) with 3x backoff retry and exact audio-synced pacing, **5 built-in royalty-free BGM tracks**, optional **120 BPM beat-locked cuts**, and frame-accurate SFX (`whoosh`, `click`, `pop`, `rise`, `impact`).
-- **Instant Keyframe QA (`peek`)**: Export peak-frame PNG stills of every scene in seconds before committing to a 4K 60fps render.
+- **6 Curated Visual Themes + 3-Direction Style Board**: Choose from `saas-dark`, `blueprint` (engineering drafting), `whiteboard` (warm paper explainer), `swiss-bold` (high-contrast acid-lime editorial), `cyber-neon`, and `editorial-light`—or generate a side-by-side `directions-board.png` comparison before rendering.
+- **Broadcast-Grade Audio Pipeline**: Free neural TTS (`edge-tts >= 7.3.0`, 3x retry), **frame-accurate BGM auto-ducking** during speech, **−14 LUFS loudness mastering**, 5 built-in BGM tracks, 120 BPM beat-sync cuts, and studio-refined SFX (`whoosh`, `click`, `pop`, `rise`, `impact`).
+- **Built-in QA Gate (`peek` & `qa`)**: Export peak-frame PNG stills before rendering, and automatically verify decodability, exact resolution/FPS, audio presence, and zero black frames after export.
 - **Dual Mode & Dual Aspect**: Fast-paced **Promo Trailers** (`promo`) and structured **Tutorials** (`tutorial`) in both `16:9` (YouTube / Bilibili / GitHub / X) and `9:16` (Shorts / Reels / Xiaohongshu / Douyin).
 
 ---
@@ -88,8 +89,14 @@ CodeReel will first confirm your target duration, mode, and resolution (`1440p` 
 
 #### 2. Run CLI Directly
 ```bash
+# Generate a 3-direction style comparison board before choosing a theme
+node bin/cli.mjs peek examples/promo.storyboard.json --directions saas-dark,blueprint,swiss-bold --local --out out/directions
+
 # Instant keyframe check (exports peak PNG per scene before rendering 4K)
 node bin/cli.mjs peek examples/promo.storyboard.json --local --out out/peek
+
+# Verify any rendered MP4 (resolution, FPS, audio, black frames)
+node bin/cli.mjs qa out/trailer-4k.mp4
 
 # Interactive Remotion Studio preview
 node bin/cli.mjs preview examples/promo.storyboard.json --local

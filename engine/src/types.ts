@@ -1,7 +1,13 @@
 export type VideoMode = 'promo' | 'tutorial';
 export type AspectRatio = '16:9' | '9:16';
 export type ResolutionPreset = '1080p' | '1440p' | '4k';
-export type ThemeName = 'saas-dark' | 'cyber-neon' | 'editorial-light';
+export type ThemeName =
+  | 'saas-dark'
+  | 'cyber-neon'
+  | 'editorial-light'
+  | 'blueprint'
+  | 'whiteboard'
+  | 'swiss-bold';
 
 export interface FocusStep {
   lines: number[];

@@ -36,6 +36,13 @@ Before collecting assets or writing `storyboard.json`, **always ask the user** (
 ## 3. Author `.codereel/storyboard.json`
 
 Write `./.codereel/storyboard.json` conforming to `schema/storyboard.schema.json`:
+- **Visual Themes (6 Distinct Presets — Pick or Compare with `peek --directions`)**:
+  - `"saas-dark"` — Deep OLED indigo & emerald glow (classic SaaS / dev tools)
+  - `"blueprint"` — Engineering drafting blueprint navy & cyan grid (ideal for hardware, electrical engineering, circuits, and system architecture)
+  - `"whiteboard"` — Warm paper off-white with crisp marker blue/red accents (ideal for clean educational explainers & social tutorials)
+  - `"swiss-bold"` — High-contrast jet black, paper white & acid-lime `#D7FF00` (editorial fast-paced showreels & launches)
+  - `"cyber-neon"` — Emerald/cyan dark cyber aesthetic
+  - `"editorial-light"` — Clean slate light mode
 - **Built-in BGM** (pick the track matching the vibe from `engine/public/bgm/`):
   - `"bgm/cyber-pulse.mp3"` — 120 BPM punchy synth beat (fast **Promo** trailers)
   - `"bgm/upbeat-launch.mp3"` — 116 BPM bright major groove (energetic product launches)
@@ -59,23 +66,31 @@ Write `./.codereel/storyboard.json` conforming to `schema/storyboard.schema.json
   - `circuit-diagram`: Bilingual animated T-type induction motor equivalent circuit schematic
   - `cta`: Pulsing radar ring + shimmer CTA button & repo address
 
-## 4. Three-Step Local Render & QA Workflow
+## 4. Local Render & Quality Assurance Workflow
 
-Never modify the user's `package.json`. Run locally with GPU acceleration and 10x concurrency:
+Never modify the user's `package.json`. Run locally with GPU acceleration, 10x concurrency, automatic BGM ducking during voiceover, broadcast `-14 LUFS` audio mastering, and post-render QA:
 
-- **Step A — Instant Keyframe Peek (~8s, exports 1 peak PNG per scene to catch text clipping or layout issues early)**:
+- **Step A — 3-Direction Style Board (optional, lets user pick a visual theme in ~15s)**:
+  ```bash
+  node "<SKILL_DIR>/bin/cli.mjs" peek ./.codereel/storyboard.json --directions saas-dark,blueprint,swiss-bold --out ./.codereel/directions
+  ```
+- **Step B — Instant Keyframe Peek (exports 1 peak PNG per scene to catch text clipping or layout issues early)**:
   ```bash
   node "<SKILL_DIR>/bin/cli.mjs" peek ./.codereel/storyboard.json --out ./.codereel/peek
   ```
-- **Step B — Fast Draft (~20–30s, half-res & half-fps with full audio/motion)**:
+- **Step C — Fast Draft (~20–30s, half-res & half-fps with full audio/motion)**:
   ```bash
   node "<SKILL_DIR>/bin/cli.mjs" render ./.codereel/storyboard.json --draft --out ./.codereel/draft.mp4
   ```
-- **Step C — Final Production Render (let user choose `1440p` 2K or `4k`)**:
+- **Step D — Final Production Render (auto `-14 LUFS` mastering + automated QA check)**:
   ```bash
   node "<SKILL_DIR>/bin/cli.mjs" render ./.codereel/storyboard.json --res 1440p --fps 60 --out ./.codereel/trailer-2k.mp4
   # Or 4K:
   node "<SKILL_DIR>/bin/cli.mjs" render ./.codereel/storyboard.json --res 4k --fps 60 --out ./.codereel/trailer-4k.mp4
+  ```
+- **Standalone QA Check**:
+  ```bash
+  node "<SKILL_DIR>/bin/cli.mjs" qa ./.codereel/trailer-4k.mp4
   ```
 - **Interactive Studio Preview**:
   ```bash

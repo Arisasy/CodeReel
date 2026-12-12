@@ -44,8 +44,9 @@ https://github.com/user-attachments/assets/0670195d-5639-4f52-afd7-980d70558427
 - **软件宣传强制真实 UI**：面对代码仓库，Agent 会先学会安装与运行软件，自动采集 **2x 视网膜真实界面截图或录屏**（支持 `ego-browser` 与 Playwright），叠加镜头推近特写、鼠标点击波纹与玻璃高光扫过动效。
 - **教学科普 0 积分无限配图**：面对知识点讲解或课程视频，自动调用 Google Flow 的 **Nano Banana 3**（0 积分）按时长批量生成风格统一的概念插画，与代码逐行聚光灯、Mermaid 流程图穿插呈现。
 - **10 套电影级高颜值镜头组件库**：内置苹果发布会风 **Bento 多卡片网格（`bento-grid`）**、**性能数字跳动对比（`metric-counter`）**、**激光拉帘左右分屏对比（`split-compare`）**、真实 UI 镜头特写（`image-showcase`）、中英双语**动态电路原理图（`circuit-diagram`）**、代码逐行聚光灯、终端进度条、Mermaid 流程图、动能开场与雷达波纹结尾。
-- **完整免费音频管线**：免费神经语音播音（`edge-tts >= 7.3.0`，3 次退避重试、严禁机械音兜底），内置 **5 首免版权风格 BGM**、可选 **120 BPM 拍点卡点转场** 与 5 种帧级音效（`whoosh` / `click` / `pop` / `rise` / `impact`）。
-- **秒级关键帧预检（`peek`）**：渲染 4K 终版前可数秒内一键导出每一幕峰值时刻的静态截图，提前排查文字溢出或排版问题。
+- **6 套差异化视觉主题 + 三方向风格选片板**：内置 `saas-dark`、**`blueprint`（工程蓝图风）**、**`whiteboard`（极简白板科普风）**、**`swiss-bold`（瑞士平面高对比风）**、`cyber-neon` 与 `editorial-light`；支持一行命令输出三方向并排对比图 `directions-board.png` 先选片再渲染。
+- **广播级音频混音管线**：免费神经播音（`edge-tts >= 7.3.0` 3 次退避重试）、**口播期间 BGM 帧级自动避让（Auto-Ducking）**、导出自动 **−14 LUFS 响度标准化**、5 首免版权 BGM、120 BPM 拍点卡点与丝滑重制版转场音效（`whoosh` / `click` / `pop` / `rise` / `impact`）。
+- **全流程自动化质检（`peek` & `qa`）**：渲染前秒级导出每幕峰值静图排错，渲染后自动执行技术体检（解码、分辨率、帧率、音轨与黑帧检测）。
 - **双模式 + 横竖屏一键切换**：同时支持快节奏 **宣传片（`promo`）** 与 **教学讲解（`tutorial`）**，一套剧本无缝导出 `16:9`（B站/YouTube/GitHub/X）与 `9:16`（小红书/抖音/Shorts）。
 
 ---
@@ -88,8 +89,14 @@ Agent 会先向你确认目标时长、分辨率（2K / 4K）和画幅，先出 
 
 #### 2. 命令行直接调用
 ```bash
+# 三方向风格选片板（一次导出 3 套主题并排对比图）
+node bin/cli.mjs peek examples/promo.storyboard.json --directions saas-dark,blueprint,swiss-bold --local --out out/directions
+
 # 秒级关键帧抽检（渲染 4K 前先导出每幕峰值截图检查排版）
 node bin/cli.mjs peek examples/promo.storyboard.json --local --out out/peek
+
+# 独立执行成片技术体检（查分辨率、帧率、音轨与黑帧）
+node bin/cli.mjs qa out/trailer-4k.mp4
 
 # 打开 Remotion Studio 实时预览
 node bin/cli.mjs preview examples/promo.storyboard.json --local

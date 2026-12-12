@@ -15,7 +15,7 @@
     },
     "theme": {
       "type": "string",
-      "enum": ["saas-dark", "cyber-neon", "editorial-light"],
+      "enum": ["saas-dark", "cyber-neon", "editorial-light", "blueprint", "whiteboard", "swiss-bold"],
       "default": "saas-dark"
     },
     "fps": {

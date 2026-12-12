@@ -58,12 +58,12 @@ export const SceneTransition: React.FC<Props> = ({ children, isFirst, isLast, sf
       {sfx && !isFirst && (
         <Audio
           src={staticFile(beatSync ? 'sfx/impact.mp3' : 'sfx/whoosh.mp3')}
-          volume={beatSync ? 0.32 : 0.22}
+          volume={beatSync ? 0.24 : 0.18}
         />
       )}
       {sfx && beatSync && !isLast && durationInFrames > riseFrames + enterFrames && (
         <Sequence from={riseStart} durationInFrames={riseFrames}>
-          <Audio src={staticFile('sfx/rise.mp3')} volume={0.24} />
+          <Audio src={staticFile('sfx/rise.mp3')} volume={0.18} />
         </Sequence>
       )}
       {children}

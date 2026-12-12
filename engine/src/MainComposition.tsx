@@ -33,6 +33,31 @@ export const MainComposition: React.FC<StoryboardProps> = (props) => {
   const sfxEnabled = props.sfx !== false;
   const beatSyncEnabled = Boolean(props.beatSync || props.bpm);
 
+  // Precompute scene frame ranges for deterministic BGM auto-ducking during voiceover
+  const sceneTimeline = scenes.reduce<Array<{ from: number; dur: number; hasVoice: boolean }>>((acc, scene) => {
+    const from = acc.length > 0 ? acc[acc.length - 1].from + acc[acc.length - 1].dur : 0;
+    const dur = Math.max(15, Math.round((scene.durationSec || 5) * fps));
+    acc.push({ from, dur, hasVoice: Boolean(scene.audioFile) });
+    return acc;
+  }, []);
+
+  const baseBgmVol = props.bgm?.volume ?? 0.16;
+  const duckFade = Math.max(6, Math.round(fps * 0.25));
+  const bgmVolumeAtFrame = (f: number) => {
+    const active = sceneTimeline.find((seg) => f >= seg.from && f < seg.from + seg.dur);
+    if (!active || !active.hasVoice) return baseBgmVol;
+    const duckVol = baseBgmVol * 0.45;
+    const localF = f - active.from;
+    if (localF < duckFade) {
+      return baseBgmVol - ((baseBgmVol - duckVol) * localF) / duckFade;
+    }
+    if (localF > active.dur - duckFade) {
+      const rem = active.dur - localF;
+      return baseBgmVol - ((baseBgmVol - duckVol) * Math.max(0, rem)) / duckFade;
+    }
+    return duckVol;
+  };
+
   const renderScene = (scene: SceneItem) => {
     switch (scene.type) {
       case 'hook':
@@ -83,7 +108,7 @@ export const MainComposition: React.FC<StoryboardProps> = (props) => {
               ? staticFile(props.bgm.file)
               : props.bgm.file
           }
-          volume={props.bgm.volume ?? 0.15}
+          volume={bgmVolumeAtFrame}
           loop
         />
       )}

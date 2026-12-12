@@ -4,6 +4,34 @@
 
 ---
 
+## [v3.0.0] - 2026-12-12
+
+### English
+- **3 New Distinct Visual Themes (Now 6 Themes Total)**:
+  - **`blueprint`**: Engineering drafting navy & cyan grid tailored for hardware, electrical engineering, circuits, and system architecture.
+  - **`whiteboard`**: Warm off-white paper canvas with cobalt/coral marker accents for clean educational explainers.
+  - **`swiss-bold`**: High-contrast jet black, paper white & acid-lime (`#D7FF00`) editorial showreel style.
+- **3-Direction Style Comparison Board (`peek --directions`)**: Run `node bin/cli.mjs peek <storyboard.json> --directions saas-dark,blueprint,swiss-bold` to generate individual previews plus a stitched side-by-side `directions-board.png` before rendering.
+- **Broadcast-Grade Audio Pipeline & Refined Transition SFX**:
+  - Added deterministic **frame-accurate BGM auto-ducking** in `MainComposition.tsx` (smoothly dips BGM during voiceover segments and restores in gaps).
+  - Added automatic **−14 LUFS loudness normalization** (`TP -1.5 dB`) on final MP4 exports via lossless video stream copy.
+  - Remastered `sfx/whoosh.mp3`, `sfx/rise.mp3`, and `sfx/impact.mp3` with smooth bandpass-swept pink noise and subtle warm glass harmonics.
+- **Automated Post-Render QA Gate (`qa` command)**: Automatically checks video decodability, exact resolution/FPS, audio stream presence, and unintended black frames (`blackdetect`) after every render, plus standalone `node bin/cli.mjs qa <video.mp4>`.
+
+### 简体中文
+- **新增 3 套高辨识度视觉主题（内置主题扩至 6 套）**：
+  - **`blueprint`（工程蓝图风）**：深蓝工程制图网格 + 青色/琥珀高亮，专为电机学、电路原理、硬件与系统架构讲解打造。
+  - **`whiteboard`（极简白板科普风）**：暖白纸面底色 + 钴蓝/珊瑚红马克笔强调色，适合小红书/B站知识科普。
+  - **`swiss-bold`（瑞士平面高对比风）**：极黑底色 + 纸白文字 + 荧光酸橙（`#D7FF00`）视觉冲击，适合高燃发版快剪。
+- **新增三方向风格选片板（`peek --directions`）**：一行命令 `node bin/cli.mjs peek <storyboard.json> --directions saas-dark,blueprint,swiss-bold` 自动导出 3 套主题预览并拼接为并排对比图 `directions-board.png`，先挑风格再出整片。
+- **广播级音频混音管线 + 丝滑重制版转场音效**：
+  - 在 `MainComposition.tsx` 中实现**口播期间 BGM 帧级自动避让（Auto-Ducking）**，人声响起自动柔和压低配乐，停顿处自然回升。
+  - 终版导出自动执行 **−14 LUFS 响度标准化**（`TP -1.5 dB`，视频流无损直拷贝），音量统一不爆音。
+  - 全面重制 `sfx/whoosh.mp3`、`sfx/rise.mp3`、`sfx/impact.mp3`，采用柔和带通粉红噪声扫频 + 玻璃泛音，消除刺耳白噪感。
+- **新增导出后自动化技术体检（`qa` 命令）**：每次渲染结束自动校验解码完整性、分辨率/帧率、音轨与黑帧检测（`blackdetect`），并支持独立执行 `node bin/cli.mjs qa <video.mp4>`。
+
+---
+
 ## [v1.2.0] - 2026-12-12
 
 ### English

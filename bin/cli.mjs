@@ -13,7 +13,20 @@ const CACHE_ENGINE = path.join(os.homedir(), '.cache', 'codereel', 'engine');
 
 function parseArgs(argv) {
   const [command, storyboardArg, ...rest] = argv;
-  const flags = { draft: false, gif: false, out: '', local: false, noWatermark: false, res: '', fps: 0, gpu: true, concurrency: 10 };
+  const flags = {
+    draft: false,
+    gif: false,
+    out: '',
+    local: false,
+    noWatermark: false,
+    res: '',
+    fps: 0,
+    gpu: true,
+    concurrency: 10,
+    directions: '',
+    loudnorm: true,
+    qa: true,
+  };
   for (let i = 0; i < rest.length; i++) {
     const arg = rest[i];
     if (arg === '--draft') flags.draft = true;
@@ -21,6 +34,11 @@ function parseArgs(argv) {
     else if (arg === '--local') flags.local = true;
     else if (arg === '--no-watermark') flags.noWatermark = true;
     else if (arg === '--no-gpu') flags.gpu = false;
+    else if (arg === '--no-loudnorm') flags.loudnorm = false;
+    else if (arg === '--no-qa') flags.qa = false;
+    else if (arg === '--directions') {
+      flags.directions = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : 'saas-dark,blueprint,swiss-bold';
+    }
     else if (arg === '--res' && rest[i + 1]) flags.res = rest[++i];
     else if (arg === '--fps' && rest[i + 1]) flags.fps = parseInt(rest[++i], 10) || 0;
     else if (arg === '--concurrency' && rest[i + 1]) flags.concurrency = parseInt(rest[++i], 10) || 10;
@@ -92,7 +110,7 @@ function stageFile(filePath, baseDir, stagedDir) {
 }
 
 function hasCommand(cmd) {
-  const probe = spawnSync(cmd, [cmd === 'ffmpeg' ? '-version' : '--version'], {
+  const probe = spawnSync(cmd, [cmd === 'ffmpeg' || cmd === 'ffprobe' ? '-version' : '--version'], {
     stdio: 'ignore',
     shell: process.platform === 'win32',
   });
@@ -221,14 +239,110 @@ function quoteWinArgs(args) {
   return args.map((a) => (/\s/.test(a) ? `"${a}"` : a));
 }
 
+function normalizeAudioLoudness(mp4Path) {
+  if (!hasCommand('ffmpeg') || !hasCommand('ffprobe')) return;
+  const probe = spawnSync(
+    'ffprobe',
+    ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', mp4Path],
+    { encoding: 'utf8', shell: false }
+  );
+  if (!(probe.stdout || '').includes('audio')) return;
+
+  const tmpOut = mp4Path.replace(/\.mp4$/i, '.norm.mp4');
+  console.log('[CodeReel] Mastering audio track to broadcast standard (-14 LUFS, TP -1.5 dB)...');
+  const norm = spawnSync(
+    'ffmpeg',
+    [
+      '-y',
+      '-loglevel',
+      'error',
+      '-i',
+      mp4Path,
+      '-c:v',
+      'copy',
+      '-af',
+      'loudnorm=I=-14:TP=-1.5:LRA=11',
+      '-c:a',
+      'aac',
+      '-b:a',
+      '192k',
+      '-movflags',
+      '+faststart',
+      tmpOut,
+    ],
+    { stdio: 'pipe', shell: false }
+  );
+  if (norm.status === 0 && fs.existsSync(tmpOut) && fs.statSync(tmpOut).size > 1024) {
+    fs.renameSync(tmpOut, mp4Path);
+    console.log('[CodeReel] Audio loudness normalized to -14 LUFS.');
+  } else {
+    try { fs.unlinkSync(tmpOut); } catch {}
+  }
+}
+
+function runQaCheck(mp4Path) {
+  const absMp4 = path.resolve(mp4Path);
+  if (!fs.existsSync(absMp4)) {
+    console.error(`[CodeReel QA] FAIL: File not found: ${absMp4}`);
+    return false;
+  }
+  if (!hasCommand('ffprobe') || !hasCommand('ffmpeg')) {
+    console.warn('[CodeReel QA] SKIP: ffprobe/ffmpeg not found on PATH.');
+    return true;
+  }
+
+  const probe = spawnSync(
+    'ffprobe',
+    ['-v', 'error', '-show_format', '-show_streams', '-of', 'json', absMp4],
+    { encoding: 'utf8', shell: false }
+  );
+  if (probe.status !== 0) {
+    console.error('[CodeReel QA] FAIL: Video file could not be decoded by ffprobe.');
+    return false;
+  }
+
+  const meta = JSON.parse(probe.stdout || '{}');
+  const vStream = (meta.streams || []).find((s) => s.codec_type === 'video');
+  const aStream = (meta.streams || []).find((s) => s.codec_type === 'audio');
+  if (!vStream) {
+    console.error('[CodeReel QA] FAIL: No video stream found.');
+    return false;
+  }
+
+  const duration = parseFloat(meta.format?.duration || '0');
+  const sizeMB = (fs.statSync(absMp4).size / (1024 * 1024)).toFixed(2);
+  const fpsParts = String(vStream.r_frame_rate || '30/1').split('/');
+  const fpsVal = fpsParts.length === 2 ? Math.round((Number(fpsParts[0]) / Math.max(1, Number(fpsParts[1]))) * 10) / 10 : Number(fpsParts[0]);
+
+  const blackScan = spawnSync(
+    'ffmpeg',
+    ['-i', absMp4, '-vf', 'blackdetect=d=0.4:pix_th=0.05', '-an', '-f', 'null', '-'],
+    { encoding: 'utf8', shell: false }
+  );
+  const blackHits = ((blackScan.stderr || '').match(/black_start:/g) || []).length;
+
+  console.log('\n[CodeReel QA] Automated Verification Report');
+  console.log(`  File       : ${absMp4} (${sizeMB} MB)`);
+  console.log(`  Video      : PASS (${vStream.width}x${vStream.height} @ ${fpsVal} fps, ${duration.toFixed(2)}s)`);
+  console.log(`  Audio      : ${aStream ? `PASS (${aStream.codec_name}, ${aStream.sample_rate} Hz)` : 'INFO (silent / no audio track)'}`);
+  console.log(`  BlackFrame : ${blackHits === 0 ? 'PASS (0 black stretches >= 0.4s)' : `WARN (${blackHits} dark stretch(es) detected)`}`);
+  return true;
+}
+
 function main() {
   const { command, storyboardArg, flags } = parseArgs(process.argv.slice(2));
-  if (!command || !storyboardArg || !['preview', 'peek', 'render'].includes(command)) {
+  if (!command || !storyboardArg || !['preview', 'peek', 'render', 'qa'].includes(command)) {
     console.log('Usage:');
     console.log('  node bin/cli.mjs preview <storyboard.json> [--local]');
-    console.log('  node bin/cli.mjs peek    <storyboard.json> [--out out/peek] [--local]');
-    console.log('  node bin/cli.mjs render  <storyboard.json> [--out video.mp4] [--res 1080p|1440p|4k] [--fps 30|60] [--concurrency 10] [--draft] [--gif] [--no-gpu] [--no-watermark] [--local]');
+    console.log('  node bin/cli.mjs peek    <storyboard.json> [--directions saas-dark,blueprint,swiss-bold] [--out out/peek] [--local]');
+    console.log('  node bin/cli.mjs render  <storyboard.json> [--out video.mp4] [--res 1080p|1440p|4k] [--fps 30|60] [--concurrency 10] [--draft] [--gif] [--no-gpu] [--no-loudnorm] [--no-qa] [--no-watermark] [--local]');
+    console.log('  node bin/cli.mjs qa      <video.mp4>');
     process.exit(1);
+  }
+
+  if (command === 'qa') {
+    const ok = runQaCheck(storyboardArg);
+    process.exit(ok ? 0 : 1);
   }
 
   const engineDir = syncEngineDir(flags.local);
@@ -250,6 +364,54 @@ function main() {
     const outDir = path.resolve(flags.out || 'out/peek');
     fs.mkdirSync(outDir, { recursive: true });
     const fps = raw.fps || 60;
+
+    if (flags.directions) {
+      const themes = flags.directions.split(',').map((t) => t.trim()).filter(Boolean);
+      const firstDur = Math.max(15, Math.round((raw.scenes[0]?.durationSec || 4) * fps));
+      const peakFrame = Math.round(firstDur * 0.55);
+      const dirFiles = [];
+      console.log(`[CodeReel] Generating ${themes.length}-direction style board (${themes.join(', ')}) -> ${outDir}`);
+
+      for (const themeName of themes) {
+        const themedProps = { ...raw, theme: themeName };
+        const themedPropsPath = path.join(path.dirname(propsPath), `props-${themeName}.json`);
+        fs.writeFileSync(themedPropsPath, JSON.stringify(themedProps, null, 2), 'utf8');
+        const stillOut = path.join(outDir, `dir-${themeName}.png`);
+        const stillArgs = [
+          'still',
+          'src/index.ts',
+          compositionId,
+          stillOut,
+          '--frame',
+          String(peakFrame),
+          '--scale',
+          '0.5',
+          '--props',
+          themedPropsPath,
+        ];
+        if (browserExec) stillArgs.push('--browser-executable', browserExec);
+        const res = spawnSync(remotionBin, quoteWinArgs(stillArgs), {
+          cwd: engineDir,
+          stdio: 'inherit',
+          shell: process.platform === 'win32',
+        });
+        if (res.status !== 0) process.exit(res.status || 1);
+        dirFiles.push(stillOut);
+      }
+
+      if (dirFiles.length >= 2 && hasCommand('ffmpeg')) {
+        const boardOut = path.join(outDir, 'directions-board.png');
+        const ffArgs = ['-y', '-loglevel', 'error'];
+        for (const f of dirFiles) ffArgs.push('-i', f);
+        ffArgs.push('-filter_complex', `hstack=inputs=${dirFiles.length}`, boardOut);
+        const stitch = spawnSync('ffmpeg', ffArgs, { stdio: 'pipe', shell: false });
+        if (stitch.status === 0) {
+          console.log(`[CodeReel] Side-by-side style board saved -> ${boardOut}`);
+        }
+      }
+      return;
+    }
+
     let cursorFrame = 0;
     console.log(`[CodeReel] Capturing peak keyframe stills for ${raw.scenes.length} scenes -> ${outDir}`);
     for (let idx = 0; idx < raw.scenes.length; idx++) {
@@ -304,6 +466,14 @@ function main() {
     shell: process.platform === 'win32',
   });
   if (res.status !== 0) process.exit(res.status || 1);
+
+  if (!flags.draft && flags.loudnorm) {
+    normalizeAudioLoudness(outFile);
+  }
+
+  if (flags.qa) {
+    runQaCheck(outFile);
+  }
 
   if (flags.gif && hasCommand('ffmpeg')) {
     const gifOut = outFile.replace(/\.mp4$/i, '.gif');
