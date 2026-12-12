@@ -4,6 +4,30 @@
 
 ---
 
+## [v1.4.0] - 2026-12-12
+
+### English
+- **Built-in Web Auto-Capture & Scripted 60fps Recording (`capture web`)**:
+  - Powered by `playwright-core` reusing your local Chrome/Edge (0 MB browser download) + live **CDP `Page.startScreencast` → FFmpeg 60fps H.264 MP4** pipeline (no separate Playwright ffmpeg download required, and works even when attached via `--cdp` to logged-in Chrome / `ego-browser` / Electron apps).
+  - Supports JSON action scripts (`--script flow.json` with `goto`, `click`, `fill`, `hover`, `press`, `scroll`, `wait`, `waitFor`, `shot`), automatic **2x Retina PNG screenshots**, and an injected **smooth spotlight cursor + click ripple overlay** during recording.
+- **Built-in Native Windows Window Screenshot & 60fps Recording (`capture window`, `capture start/stop`, `capture list`)**:
+  - Automatically discovers visible windows (`--title` / `--process` / `--launch`), restores minimized apps, optionally resizes & centers to crisp `16:9` (`--resize 1600x900`), and trims invisible Windows DWM shadow borders (`DWMWA_EXTENDED_FRAME_BOUNDS`) for clean window-only PNGs.
+  - Records clean window-only MP4s with a 3-tier resilient Windows pipeline (**`ddagrab` DXGI hardware capture → `gdigrab` → `PrintWindow` raw BGRA pipe**) that never fails even on occluded windows or isolated desktop sessions.
+  - Adds background **`capture start` / `capture stop`** commands so Agents can drive UI automation while recording, then cleanly finalize and run automated QA verification (`qa`).
+- **New Example**: Added `examples/capture-web-flow.json` demonstrating scripted web capture.
+
+### 简体中文
+- **内置 Web 自动截图与 60fps 脚本化动作录屏（`capture web`）**：
+  - 基于 `playwright-core` 复用本机 Chrome/Edge（零额外浏览器下载），并通过 **CDP `Page.startScreencast` 直连系统 FFmpeg 管道导出 60fps H.264 MP4**（无需下载 Playwright 私有 ffmpeg，且支持 `--cdp` 直接接管已登录 Chrome / `ego-browser` / Electron 应用录屏）。
+  - 支持 JSON 动作脚本（`--script flow.json`，支持 `goto`/`click`/`fill`/`hover`/`press`/`scroll`/`wait`/`waitFor`/`shot`），自动输出 **2x 视网膜高清 PNG**，录屏时自动注入**丝滑聚光灯虚拟光标 + 点击扩散波纹**。
+- **内置 Windows 原生桌面软件净窗截图与 60fps 窗口录屏（`capture window`、`capture start/stop`、`capture list`）**：
+  - 支持按窗口标题、进程名查找或自动启动软件（`--title` / `--process` / `--launch`），自动恢复最小化窗口、按需居中缩放为标准 `16:9`（`--resize 1600x900`），并通过 `DWMWA_EXTENDED_FRAME_BOUNDS` 精准裁去 Windows 隐形阴影边框，输出干净净窗 PNG。
+  - 窗口录屏内置三级容错管线（**`ddagrab` DXGI 硬件抓屏 → `gdigrab` → `PrintWindow` 后台无遮挡管道**），即使窗口被遮挡或运行在隔离桌面会话下也能稳定产出清晰 MP4。
+  - 新增 **`capture start` / `capture stop`** 后台启停录屏命令，方便 Agent 在录屏期间自由操作软件界面，结束时优雅封装 MP4 并自动运行 `qa` 体检。
+- **新增脚本示例**：新增 `examples/capture-web-flow.json` 演示 Web 自动化采图与录屏流程。
+
+---
+
 ## [v1.3.0] - 2026-12-12
 
 ### English

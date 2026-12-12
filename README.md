@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/528ff31b-f31c-4f66-bd0f-6c751226270c
 
 ### Why CodeReel?
 
-- **Real UI First for Software**: When showcasing a repo or app, CodeReel learns how to run the software and captures **real 2x screenshots or live UI recordings** (`ego-browser` / Playwright) with spotlight camera zoom, animated cursor clicks, and glass glare sweeps.
+- **Built-in Auto-Capture Engine (`capture web` & `capture window`)**: Automatically capture **2x Retina web screenshots**, **60fps scripted action recordings** with animated spotlight cursor & click ripples (Playwright + CDP, works with `--cdp` on logged-in Chrome/Electron), and **clean Windows desktop window PNGs & 60fps FFmpeg recordings** (`ddagrab` → `gdigrab` → `printwindow` fallback, plus `capture start/stop` for agent-driven demos).
 - **0-Credit Concept Art for Tutorials**: For educational explainers and lectures, CodeReel automatically calls Google Flow's **Nano Banana 3** (0 credits) to generate cohesive visual metaphors interleaved with code line spotlights and Mermaid diagrams.
 - **10 Cinema Shot Components**: Includes Apple-style **Bento Grid** (`bento-grid`), animated **Metric Counter** (`metric-counter`), laser-divider **Before/After Split Compare** (`split-compare`), spotlight UI zoom (`image-showcase`), animated **T-Circuit Schematic** (`circuit-diagram`), code spotlight (`code-walkthrough`), terminal progress bar, Mermaid diagrams, kinetic hook, and radar-pulse CTA.
 - **6 Curated Visual Themes + 3-Direction Style Board**: Choose from `saas-dark`, `blueprint` (engineering drafting), `whiteboard` (warm paper explainer), `swiss-bold` (high-contrast acid-lime editorial), `cyber-neon`, and `editorial-light`—or generate a side-by-side `directions-board.png` comparison before rendering.
@@ -89,6 +89,15 @@ CodeReel will first confirm your target duration, mode, and resolution (`1440p` 
 
 #### 2. Run CLI Directly
 ```bash
+# Auto-capture Web 2x screenshots + 60fps scripted action recording (reuses local Chrome/Edge)
+node bin/cli.mjs capture web https://your-app.com --dark --out out/assets/home.png
+node bin/cli.mjs capture web --script examples/capture-web-flow.json --record --local --out out/assets
+
+# Auto-capture native Windows app (clean DWM-cropped PNG + 60fps FFmpeg window recording)
+node bin/cli.mjs capture list
+node bin/cli.mjs capture window --title "MyApp" --resize 1600x900 --out out/assets/window.png
+node bin/cli.mjs capture window --title "MyApp" --record 6 --fps 60 --out out/assets/demo.mp4
+
 # Generate a 3-direction style comparison board before choosing a theme
 node bin/cli.mjs peek examples/promo.storyboard.json --directions saas-dark,blueprint,swiss-bold --local --out out/directions
 

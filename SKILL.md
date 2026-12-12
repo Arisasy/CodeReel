@@ -20,9 +20,29 @@ Before collecting assets or writing `storyboard.json`, **always ask the user** (
 **Mandatory hands-on rule**:
 1. **Learn how to actually use the software**: Read `README.md`, installation instructions, CLI commands, and UI entry points.
 2. **Download / build / run the real software** (or launch its real UI/dev server) and verify real outputs.
-3. **Capture real usage screenshots or live recordings**:
-   - **Live web apps / logged-in SaaS** → Prefer **`ego-browser`** to open the live page with the user's real session and capture clean screenshots.
-   - **Local desktop/web UI or API mocking / live recording** → Use local Chrome via Playwright (`device_scale_factor=2`) to capture crisp 2x PNGs or short `.mp4`/`.webm` clips (`scene.video`).
+3. **Capture real usage screenshots or live recordings (Built-in `capture` CLI)**:
+   - **Web apps / localhost / Electron (`--remote-debugging-port`)** → Use CodeReel's built-in Playwright engine (reuses local Chrome/Edge, 0 MB browser download, CDP 60fps recording + animated spotlight cursor):
+     ```bash
+     # Single 2x Retina screenshot
+     node "<SKILL_DIR>/bin/cli.mjs" capture web https://your-app.com --dark --out ./.codereel/assets/home.png
+
+     # Scripted clicks/typing/scrolling -> 2x PNGs + 60fps H.264 MP4 recording (supports --cdp http://127.0.0.1:9222 for logged-in Chrome/ego-browser)
+     node "<SKILL_DIR>/bin/cli.mjs" capture web --script ./.codereel/flow.json --record --out ./.codereel/assets
+     ```
+   - **Native Windows desktop apps (`.exe` / WPF / Qt / WinForms / Tauri)** → Use CodeReel's built-in Win32 + FFmpeg capturer (auto-finds window, resizes to clean 16:9, crops invisible DWM shadows, records 60fps MP4 with `ddagrab` → `gdigrab` → `printwindow` auto-fallback):
+     ```bash
+     # Inspect visible windows
+     node "<SKILL_DIR>/bin/cli.mjs" capture list
+
+     # Launch/focus app -> resize to 16:9 -> clean window PNG
+     node "<SKILL_DIR>/bin/cli.mjs" capture window --launch "app.exe" --title "MyApp" --resize 1600x900 --out ./.codereel/assets/main.png
+
+     # Timed 60fps window recording (or start/stop around Agent UI actions)
+     node "<SKILL_DIR>/bin/cli.mjs" capture window --title "MyApp" --record 6 --fps 60 --out ./.codereel/assets/demo.mp4
+     node "<SKILL_DIR>/bin/cli.mjs" capture start --title "MyApp" --fps 60 --out ./.codereel/assets/demo.mp4
+     node "<SKILL_DIR>/bin/cli.mjs" capture stop
+     ```
+   - **Logged-in SaaS** → Prefer **`ego-browser`** or `capture web --cdp http://127.0.0.1:9222` to reuse the user's real session.
    - **Never replace real software UI with generic AI-generated UI mockups.**
 
 ### Case B — Target is a Tutorial / Concept Explainer (`tutorial`)

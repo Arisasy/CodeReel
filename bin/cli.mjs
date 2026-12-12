@@ -5,6 +5,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { runCapture, runCaptureDaemon } from './capture.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = path.resolve(__dirname, '..');
@@ -80,8 +81,9 @@ function syncEngineDir(useLocal) {
   }
 
   const nodeModules = path.join(targetDir, 'node_modules');
-  if (!fs.existsSync(nodeModules)) {
-    console.log(`[CodeReel] Installing Remotion engine dependencies in ${targetDir}...`);
+  const playwrightPkg = path.join(nodeModules, 'playwright-core', 'package.json');
+  if (!fs.existsSync(nodeModules) || !fs.existsSync(playwrightPkg)) {
+    console.log(`[CodeReel] Installing engine dependencies in ${targetDir}...`);
     const res = spawnSync('npm', ['install', '--no-audit', '--no-fund'], {
       cwd: targetDir,
       stdio: 'inherit',
@@ -329,10 +331,26 @@ function runQaCheck(mp4Path) {
   return true;
 }
 
-function main() {
-  const { command, storyboardArg, flags } = parseArgs(process.argv.slice(2));
+async function main() {
+  const argv = process.argv.slice(2);
+  if (argv[0] === '_capture-daemon' && argv[1]) {
+    await runCaptureDaemon(argv[1]);
+    return;
+  }
+  if (argv[0] === 'capture') {
+    await runCapture(argv.slice(1), {
+      findBrowserExecutable,
+      syncEngineDir,
+      hasCommand,
+      runQaCheck,
+    });
+    return;
+  }
+
+  const { command, storyboardArg, flags } = parseArgs(argv);
   if (!command || !storyboardArg || !['preview', 'peek', 'render', 'qa'].includes(command)) {
     console.log('Usage:');
+    console.log('  node bin/cli.mjs capture <web|window|start|stop|list> [options]');
     console.log('  node bin/cli.mjs preview <storyboard.json> [--local]');
     console.log('  node bin/cli.mjs peek    <storyboard.json> [--directions saas-dark,blueprint,swiss-bold] [--out out/peek] [--local]');
     console.log('  node bin/cli.mjs render  <storyboard.json> [--out video.mp4] [--res 1080p|1440p|4k] [--fps 30|60] [--concurrency 10] [--draft] [--gif] [--no-gpu] [--no-loudnorm] [--no-qa] [--no-watermark] [--local]');
@@ -486,4 +504,7 @@ function main() {
   }
 }
 
-main();
+main().catch((err) => {
+  console.error(err?.message || err);
+  process.exit(1);
+});

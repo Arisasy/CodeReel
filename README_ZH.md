@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/0670195d-5639-4f52-afd7-980d70558427
 
 ### 核心亮点
 
-- **软件宣传强制真实 UI**：面对代码仓库，Agent 会先学会安装与运行软件，自动采集 **2x 视网膜真实界面截图或录屏**（支持 `ego-browser` 与 Playwright），叠加镜头推近特写、鼠标点击波纹与玻璃高光扫过动效。
+- **内置全自动截图与 60fps 录屏引擎（`capture web` & `capture window`）**：一行命令自动采集 **Web 2x 高清截图**与**带光标点击波纹的 60fps 动作录屏**（Playwright + CDP，复用本机 Chrome/Edge 零额外下载，支持 `--cdp` 接管已登录浏览器/Electron）；同时支持 **Windows 原生桌面软件净窗截图（自动裁去隐形阴影）与 FFmpeg 60fps 窗口录屏**（`ddagrab` → `gdigrab` → `printwindow` 三级容错 + `capture start/stop` 后台录屏）。
 - **教学科普 0 积分无限配图**：面对知识点讲解或课程视频，自动调用 Google Flow 的 **Nano Banana 3**（0 积分）按时长批量生成风格统一的概念插画，与代码逐行聚光灯、Mermaid 流程图穿插呈现。
 - **10 套电影级高颜值镜头组件库**：内置苹果发布会风 **Bento 多卡片网格（`bento-grid`）**、**性能数字跳动对比（`metric-counter`）**、**激光拉帘左右分屏对比（`split-compare`）**、真实 UI 镜头特写（`image-showcase`）、中英双语**动态电路原理图（`circuit-diagram`）**、代码逐行聚光灯、终端进度条、Mermaid 流程图、动能开场与雷达波纹结尾。
 - **6 套差异化视觉主题 + 三方向风格选片板**：内置 `saas-dark`、**`blueprint`（工程蓝图风）**、**`whiteboard`（极简白板科普风）**、**`swiss-bold`（瑞士平面高对比风）**、`cyber-neon` 与 `editorial-light`；支持一行命令输出三方向并排对比图 `directions-board.png` 先选片再渲染。
@@ -89,6 +89,15 @@ Agent 会先向你确认目标时长、分辨率（2K / 4K）和画幅，先出 
 
 #### 2. 命令行直接调用
 ```bash
+# 自动采集 Web 2x 高清截图与 60fps 脚本化动作录屏（复用本机 Chrome/Edge）
+node bin/cli.mjs capture web https://your-app.com --dark --out out/assets/home.png
+node bin/cli.mjs capture web --script examples/capture-web-flow.json --record --local --out out/assets
+
+# 自动采集 Windows 原生桌面软件（自动去阴影净窗 PNG + 60fps FFmpeg 窗口录屏）
+node bin/cli.mjs capture list
+node bin/cli.mjs capture window --title "MyApp" --resize 1600x900 --out out/assets/window.png
+node bin/cli.mjs capture window --title "MyApp" --record 6 --fps 60 --out out/assets/demo.mp4
+
 # 三方向风格选片板（一次导出 3 套主题并排对比图）
 node bin/cli.mjs peek examples/promo.storyboard.json --directions saas-dark,blueprint,swiss-bold --local --out out/directions
 

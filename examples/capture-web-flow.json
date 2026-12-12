@@ -1,0 +1,15 @@
+{
+  "url": "http://localhost:3000",
+  "viewport": "1440x900",
+  "dark": true,
+  "cursor": true,
+  "actions": [
+    { "type": "wait", "ms": 800 },
+    { "type": "shot", "name": "01-home.png" },
+    { "type": "fill", "selector": "input[type='search'], input", "value": "CodeReel", "delay": 45 },
+    { "type": "click", "selector": "button[type='submit'], button", "afterMs": 600 },
+    { "type": "shot", "name": "02-result.png" },
+    { "type": "scroll", "y": 540, "smooth": true, "afterMs": 500 },
+    { "type": "shot", "name": "03-features.png" }
+  ]
+}
